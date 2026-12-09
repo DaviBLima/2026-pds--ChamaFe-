@@ -6,6 +6,7 @@ import { AppModule } from './app.module';
 const ORIGENS = [
   'http://127.0.0.1:5173', 'http://localhost:5173',
   'http://127.0.0.1:5174', 'http://localhost:5174',
+  ...(process.env.FRONTEND_ORIGIN ? [process.env.FRONTEND_ORIGIN.trim().replace(/\/$/, '')] : []),
 ];
 
 async function iniciar(): Promise<void> {
@@ -24,9 +25,9 @@ async function iniciar(): Promise<void> {
     next();
   });
   app.enableShutdownHooks();
-  const port = Number(process.env.API_PORT ?? '3001');
+  const port = Number(process.env.PORT ?? process.env.API_PORT ?? '3001');
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('API_PORT inválida');
-  await app.listen(port, '127.0.0.1');
+  await app.listen(port, process.env.PORT ? '0.0.0.0' : '127.0.0.1');
   console.log(`ChamaFé API com login: http://127.0.0.1:${port}/api/health`);
 }
 void iniciar().catch((erro: unknown) => { console.error('Não foi possível iniciar a API:', erro); process.exitCode=1; });
