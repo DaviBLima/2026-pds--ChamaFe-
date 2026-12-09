@@ -1,0 +1,26 @@
+.cf-apoio-eventos{border:1px solid #c3ccd5;background:#fff;border-radius:16px;padding:22px;margin:18px 0 28px;color:#1c3040}
+.cf-apoio-cabecalho{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cf-apoio-cabecalho h3{margin:0 0 8px;font-size:1.32rem}
+.cf-apoio-cabecalho p{margin:0 0 12px;line-height:1.5}
+.cf-apoio-eventos button{min-height:48px;padding:10px 14px;border:2px solid #872037;color:#872037;background:#fff;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer}
+.cf-apoio-eventos button:hover{background:#f9eff2}
+.cf-apoio-eventos button:focus-visible{outline:3px solid #dc912e;outline-offset:2px}
+.cf-apoio-eventos button:disabled{opacity:.6;cursor:wait}
+.cf-apoio-item{border:1px solid #d2dbe3;border-radius:12px;padding:15px;margin:12px 0;background:#f7f9fa}
+.cf-apoio-item>div:first-child>strong{font-size:1.08rem}
+.cf-apoio-item p{line-height:1.5;margin:8px 0}
+.cf-apoio-lista{margin-top:16px;border-top:1px solid #c1c9d2;padding-top:10px}
+.cf-apoio-pessoa{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e1e5e9;padding:12px 0}
+.cf-apoio-detalhes{background:#fff;border:2px solid #a55a68;padding:18px;border-radius:12px;margin:14px 0;max-width:760px}
+.cf-apoio-detalhes h4{font-size:1.2rem;margin:0 0 10px}
+.cf-apoio-detalhes p{white-space:pre-wrap;overflow-wrap:anywhere}
+.cf-apoio-erro{border:1px solid #ad3150;color:#8a1834;background:#fceef0;border-radius:10px;padding:14px}
+.cf-apoio-rodape{color:#384958;font-size:.94rem;line-height:1.5;margin-top:18px}
+@media(max-width:700px){.cf-apoio-eventos{padding:13px}.cf-apoio-eventos button{width:100%}}
+
+/* Aviso discreto no menu: apenas contagem, jamais dados de saúde. */
+.cf-sidebar-apoio{display:grid;gap:8px;border:1px solid #f5c778;border-left:4px solid #e9ab37;background:#293e50;color:#fff;border-radius:10px;padding:12px;margin:8px 4px}
+.cf-sidebar-apoio strong{font-size:1rem}
+.cf-sidebar-apoio span{font-size:.94rem;line-height:1.4}
+.cf-sidebar-apoio button{background:#fff;color:#76213a;border:2px solid #fff;border-radius:10px;min-height:44px;font-size:1rem;font-weight:700;cursor:pointer}
+.cf-sidebar-apoio button:focus-visible{outline:3px solid #ffbc54;outline-offset:2px}

@@ -1,0 +1,37 @@
+.cf-modulos{max-width:1180px;margin:0 auto;padding:22px;color:inherit}
+.cf-modulos h2{margin:0 0 8px}
+.cf-modulos h3{margin:24px 0 12px}
+.cf-modulos-abas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cf-modulos-abas button{padding:9px 13px;border-radius:8px;border:1px solid #ccc;background:transparent;color:inherit;cursor:pointer}
+.cf-modulos-abas button[aria-current="page"]{border-color:#b7222b;background:rgba(183,34,43,.1);font-weight:700}
+.cf-modulos label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+.cf-modulos input,.cf-modulos select{max-width:100%;min-width:0;box-sizing:border-box;padding:10px 9px;border-radius:7px;border:1px solid #aeb4bd;background:var(--surface,#fff);color:var(--text,#222)}
+.cf-modulos-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;margin:16px 0 20px}
+.cf-modulos button{cursor:pointer}.cf-modulos button:disabled{opacity:.5;cursor:not-allowed}
+.cf-modulos-form button,.cf-modulos-tabela button,.cf-modulos section>button{padding:9px 12px;border-radius:7px;border:1px solid #b6bac0;background:transparent;color:inherit;min-height:38px}
+.cf-modulos-largura{max-width:650px}
+.cf-modulos-tabela{overflow-x:auto;max-width:100%;margin:12px 0 22px;border:1px solid #d5d7da;border-radius:8px}
+.cf-modulos-tabela table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+.cf-modulos-tabela td,.cf-modulos-tabela th{padding:10px 12px;text-align:left;border-bottom:1px solid #dedfe1;vertical-align:middle}
+.cf-modulos-tabela button+button{margin-left:5px}
+.cf-modulos-erro,.cf-modulos-aviso{padding:12px;border:1px solid;border-radius:8px}
+.cf-modulos-erro{border-color:#a12830}.cf-modulos-aviso{border-color:#3d805b}
+.cf-modulos-indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.cf-modulos-indicador{border:1px solid #d5d7da;border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:4px}
+.cf-modulos-indicador strong{font-size:26px;font-variant-numeric:tabular-nums}
+.cf-modulos-indicador span{font-size:13px}
+.cf-modulos-nota{font-size:13px;margin-top:24px;opacity:.8}
+@media(max-width:640px){.cf-modulos{padding:12px}.cf-modulos-form{grid-template-columns:1fr}}
+/* CHAMAFE_RELATORIOS_28: hierarquia visual para pessoas com diferentes níveis de familiaridade. */
+.cf-relatorio28-atualizar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+.cf-relatorio28-atualizar button,.cf-relatorio28-evento button{min-height:46px;border:1px solid #8e1736;border-radius:10px;background:#8e1736;color:#fff;padding:11px 16px;font-size:1rem;font-weight:700;cursor:pointer}
+.cf-relatorio28-atualizar span{font-size:.94rem;color:inherit;opacity:.9}
+.cf-relatorio28-evento{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:180px}
+.cf-relatorio28-evento button{background:transparent;color:#8e1736;border:2px solid #8e1736}
+.cf-relatorio28-evento button:hover,.cf-relatorio28-evento button:focus-visible{background:#8e1736;color:#fff}
+.cf-relatorio28-participantes{border:1px solid #abb4bd;background:var(--surface,#fff);border-radius:12px;padding:16px;margin:18px 0}
+.cf-relatorio28-participantes h4{font-size:1.2rem;margin:0 0 8px}
+.cf-relatorio28-participantes p{line-height:1.5}
+.cf-relatorio28-participantes .cf-modulos-tabela table{min-width:360px;font-size:1rem}
+.cf-relatorio28-atualizar button:focus-visible,.cf-relatorio28-evento button:focus-visible{outline:3px solid #e6a14b;outline-offset:2px}
+@media(max-width:700px){.cf-relatorio28-atualizar button{width:100%}.cf-relatorio28-participantes{padding:12px}}

@@ -1,0 +1,116 @@
+.cf-operacao{max-width:1250px;margin:0 auto;padding-bottom:36px}
+.cf-operacao h3{margin:22px 0 9px}
+.cf-operacao label{display:grid;gap:6px;font-size:.93rem;font-weight:600}
+.cf-operacao input,.cf-operacao select,.cf-operacao textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #bdc5ce;background:#fff;color:#23252a;border-radius:7px;font:inherit}
+.cf-operacao textarea{min-height:80px;resize:vertical}
+.cf-operacao-evento{max-width:680px;margin:20px 0 10px}
+.cf-operacao-pesquisa{display:flex;align-items:flex-end;gap:10px;max-width:540px;margin:18px 0}
+.cf-operacao-pesquisa label{flex:1}
+.cf-operacao-formularios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cf-operacao-formularios form{display:flex;flex-direction:column;gap:13px;padding:16px;border:1px solid #d8dce1;border-radius:10px;background:#fff;color:#26282d}
+.cf-operacao-formularios form h3{margin:0;font-size:1.05rem}
+.cf-operacao-formularios small{color:#5a6470}
+.cf-operacao button{width:max-content;max-width:100%;border-radius:7px;padding:8px 13px;background:#8f1d2d;color:white;cursor:pointer;border:1px solid #8f1d2d}
+.cf-operacao button:disabled{opacity:.45;cursor:not-allowed}
+.cf-operacao-tabela{width:100%;overflow-x:auto}
+.cf-operacao-tabela table{width:100%;border-collapse:collapse;min-width:480px}
+.cf-operacao-tabela th,.cf-operacao-tabela td{padding:10px;text-align:left;border-bottom:1px solid #dce0e4;vertical-align:top;font-size:.9rem}
+.cf-operacao-tabela th{font-weight:700}
+.cf-operacao-tabela button{background:#f5f0f0;color:#761723;border:1px solid #bc959b;padding:6px 10px}
+.cf-operacao-erro{border-left:4px solid #bb2332;padding:12px;background:#ffedf0;color:#781322}
+.cf-operacao-aviso{border-left:4px solid #31815a;padding:12px;background:#edf8f1;color:#144e33}
+.cf-operacao-nota{font-size:.85rem;opacity:.8;margin-top:28px}
+@media(max-width:950px){.cf-operacao-formularios{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cf-operacao-formularios{grid-template-columns:1fr}.cf-operacao-pesquisa{flex-wrap:wrap}}
+
+.cf-operacao-conferencia{margin:16px 0 20px;padding:14px 18px;background:#fff;border:1px solid #d8dce1;border-radius:10px}
+.cf-operacao-conferencia h3{margin:0 0 12px}
+.cf-operacao-metricas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.cf-operacao-metricas div{padding:10px;background:#f6f7f9;border:1px solid #e2e5e9;border-radius:8px;display:flex;flex-direction:column;gap:3px}
+.cf-operacao-metricas strong{font-size:1.55rem;color:#692033}
+.cf-operacao-metricas span{font-size:.85rem;color:#46505c}
+.cf-operacao-alerta{padding:10px 14px;border-left:4px solid #ad7c1c;background:#fff5df;color:#523c0e}
+@media(max-width:700px){.cf-operacao-metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* CHAMAFE_MENTORIA_UI_23B */
+
+.cf-operacao .cf-operacao-painel-mentoria { border: 1px solid #d4d9e2; border-left: 5px solid #913346; border-radius: 12px; background: #fff; margin: 20px 0 24px; padding: 20px; }
+.cf-operacao .cf-operacao-painel-mentoria h3 { margin: 0 0 12px; }
+.cf-operacao .cf-operacao-painel-mentoria h4 { margin: 22px 0 10px; }
+.cf-operacao .cf-operacao-painel-mentoria p { max-width: 85ch; line-height: 1.6; }
+.cf-operacao .cf-operacao-mentoria-bloqueio { border-left: 4px solid #9c5f12; padding: 12px 14px; background: #fff8e7; color: #593d12; }
+.cf-operacao .cf-operacao-painel-mentoria small { display: block; margin-top: 8px; color: #4d5967; }
+
+/* CHAMAFE_MENTORIA_UI_23B: acesso direto e controles de remoção compreensíveis. */
+.cf-operacao .cf-operacao-atalhos { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 20px; }
+.cf-operacao .cf-operacao-atalhos a { display:inline-flex; align-items:center; min-height:44px; padding:10px 14px; border:1px solid #9b4151; border-radius:10px; background:#fff; color:#761724; font-weight:700; text-decoration:none; }
+.cf-operacao .cf-operacao-atalhos a:hover { background:#fff1f3; }
+.cf-operacao .cf-operacao-atalhos a:focus-visible { outline:3px solid #c46a10; outline-offset:3px; }
+.cf-operacao .cf-operacao-explicacao { color:#323842; max-width:90ch; line-height:1.6; }
+.cf-operacao .cf-operacao-bloqueio { border-left:4px solid #9c5f12; padding:12px 14px; background:#fff8e7; color:#593d12; line-height:1.5; }
+.cf-operacao .cf-operacao-acoes-mentoria { display:flex; flex-wrap:wrap; gap:8px; }
+.cf-operacao .cf-operacao-acoes-mentoria button { min-height:44px; white-space:normal; }
+.cf-operacao .cf-operacao-ajuda { display:block; margin-top:8px; color:#4d5967; line-height:1.45; }
+.cf-operacao #cf-operacao-escalas, .cf-operacao #cf-operacao-mentorias, .cf-operacao #cf-operacao-presencas { scroll-margin-top:20px; }
+
+
+/* CHAMAFE_FLUXO_CLARO_25 — interface linear e acessível, sem estilos globais. */
+.cf-fluxo25 { max-width: 1050px; margin: 0 auto; padding: 22px 20px 48px; color: #202d3a; font-size: 1.05rem; line-height: 1.55; }
+.cf-fluxo25 .cf25-cabecalho h2 { font-size: clamp(1.55rem,2.7vw,2.1rem); color: #172a3d; line-height: 1.25; margin: 0 0 10px; }
+.cf-fluxo25 .cf25-cabecalho p { font-size: 1.06rem; margin: 0 0 20px; color: #374859; }
+.cf-fluxo25 .cf25-bloco { border: 1px solid #bac8d4; border-radius: 16px; background: white; margin: 18px 0; padding: clamp(16px,3vw,26px); box-shadow: 0 2px 8px rgba(24,39,55,.035); }
+.cf-fluxo25 .cf25-bloco h3 { display:flex; align-items:center; gap:13px; font-size: 1.3rem; color: #1b3042; margin: 0 0 20px; }
+.cf-fluxo25 .cf25-numero { flex: 0 0 42px; display:grid; place-items:center; height:42px; border-radius:50%; color:white; background:#234662; font-size:1.16rem; }
+.cf-fluxo25 .cf25-campo { display:flex; flex-direction:column; gap:8px; font-weight:700; max-width: 100%; color:#223344; }
+.cf-fluxo25 .cf25-evento { max-width: 760px; }
+.cf-fluxo25 select, .cf-fluxo25 input, .cf-fluxo25 textarea { min-height:52px; width:100%; box-sizing:border-box; padding:11px 12px; font:inherit; font-size:1.02rem; border:2px solid #657e92; border-radius:10px; background:#fff; color:#142638; }
+.cf-fluxo25 textarea { min-height:112px; resize:vertical; }
+.cf-fluxo25 button { min-height:50px; border-radius:10px; padding:11px 17px; font:inherit; font-weight:700; font-size:1.02rem; white-space:normal; line-height:1.4; cursor:pointer; background:#8f253f; color:#fff; border:2px solid #8f253f; }
+.cf-fluxo25 button:disabled { opacity:.62; cursor:not-allowed; }
+.cf-fluxo25 button:focus-visible, .cf-fluxo25 summary:focus-visible, .cf-fluxo25 input:focus-visible, .cf-fluxo25 select:focus-visible, .cf-fluxo25 textarea:focus-visible { outline:3px solid #b46e16; outline-offset:3px; }
+.cf-fluxo25 .cf25-situacao-evento { margin-top:16px; padding:15px; border-radius:11px; background:#f4f7fa; border:1px solid #d4dfe7; }
+.cf-fluxo25 .cf25-situacao-evento strong { font-size:1.2rem; }
+.cf-fluxo25 .cf25-situacao-evento p { margin:6px 0 0; }
+.cf-fluxo25 .cf25-ok, .cf-fluxo25 .cf25-alerta, .cf-fluxo25 .cf25-erro, .cf-fluxo25 .cf25-sucesso { border-radius:8px; padding:11px 13px; line-height:1.5; }
+.cf-fluxo25 .cf25-ok, .cf-fluxo25 .cf25-sucesso { color:#184b34; background:#e8f5ec; border-left:5px solid #297b50; }
+.cf-fluxo25 .cf25-alerta { color:#664309; background:#fff5de; border-left:5px solid #997017; }
+.cf-fluxo25 .cf25-erro { color:#781c2a; background:#fff0f1; border-left:5px solid #b03849; }
+.cf-fluxo25 .cf25-feedback { margin:14px 0; }
+.cf-fluxo25 .cf25-marcadores { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.cf-fluxo25 .cf25-marcadores span { background:#eef3f7; border:1px solid #d7e1e9; border-radius:9px; padding:8px 12px; }
+.cf-fluxo25 .cf25-marcadores strong { font-size:1.12rem; }
+.cf-fluxo25 .cf25-acoes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:23px; }
+.cf-fluxo25 .cf25-acoes button { width:100%; min-height:82px; background:#f8fafb; color:#253f56; border:2px solid #718a9b; text-align:left; padding:15px; }
+.cf-fluxo25 .cf25-acoes button[aria-pressed="true"] { background:#234662; border-color:#234662; color:#fff; box-shadow:inset 5px 0 0 #f4c169; }
+.cf-fluxo25 .cf25-acoes button:hover:not([aria-pressed="true"]) { background:#e7f0f7; }
+.cf-fluxo25 .cf25-conteudo { border-top:2px solid #dde5ec; padding-top:20px; }
+.cf-fluxo25 .cf25-conteudo h4, .cf-fluxo25 .cf25-detalhes h3 { font-size:1.22rem; line-height:1.3; color:#1c3348; margin:10px 0 13px; }
+.cf-fluxo25 .cf25-conteudo h4:not(:first-child) { margin-top:30px; }
+.cf-fluxo25 .cf25-titulo-lista { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.cf-fluxo25 .cf25-cartoes { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); margin:12px 0 22px; }
+.cf-fluxo25 .cf25-cartao { background:#fff; border:1px solid #bdcbd6; border-radius:13px; padding:16px; }
+.cf-fluxo25 .cf25-cartao h5 { font-size:1.17rem; margin:0 0 10px; color:#203649; }
+.cf-fluxo25 .cf25-cartao p { margin:8px 0; }
+.cf-fluxo25 .cf25-cartao button { margin-top:12px; width:100%; }
+.cf-fluxo25 .cf25-secundario, .cf-fluxo25 .cf25-discreto { color:#234662; background:#fff; border-color:#607e95; }
+.cf-fluxo25 .cf25-perigo { color:#fff; background:#90253a; border-color:#90253a; }
+.cf-fluxo25 .cf25-vazio { padding:16px; border:1px dashed #8fa3b3; border-radius:10px; background:#f9fbfc; color:#354a5c; }
+.cf-fluxo25 .cf25-formulario { max-width:720px; display:grid; gap:18px; margin:14px 0; }
+.cf-fluxo25 .cf25-formulario button[type="submit"] { justify-self:start; min-width:215px; }
+.cf-fluxo25 .cf25-busca { display:flex; align-items:end; gap:12px; padding:16px 0; flex-wrap:wrap; }
+.cf-fluxo25 .cf25-busca .cf25-campo { flex:1; min-width:220px; }
+.cf-fluxo25 .cf25-link { min-height:0; display:inline; padding:2px; background:none; color:#74253d; border:none; text-decoration:underline; font-size:inherit; }
+.cf-fluxo25 .cf25-detalhes { background:#fff; border:1px solid #bdcbd6; border-radius:12px; padding:16px 20px; margin-top:24px; }
+.cf-fluxo25 .cf25-detalhes summary { min-height:48px; padding:10px 4px; font-weight:800; cursor:pointer; color:#24425a; }
+.cf-fluxo25 .cf25-detalhes .cf-operacao-tabela { overflow-x:auto; }
+.cf-fluxo25 .cf25-detalhes table { min-width:580px; }
+.cf-fluxo25 .cf25-detalhes td,.cf-fluxo25 .cf25-detalhes th { font-size:.96rem; }
+.cf-fluxo25 .cf25-form-corrigir { background:#f7f9fb; padding:18px; border-radius:10px; border:1px solid #a6bac8; }
+.cf-fluxo25 .cf25-linha { display:flex; gap:12px; flex-wrap:wrap; }
+.cf-fluxo25 .cf25-rodape { margin:22px 0 0; font-size:.91rem; color:#475a6b; }
+@media (max-width:720px) {
+ .cf-fluxo25 { padding:10px 8px 30px; }
+ .cf-fluxo25 .cf25-acoes { grid-template-columns:1fr; }
+ .cf-fluxo25 .cf25-acoes button { min-height:58px; }
+ .cf-fluxo25 .cf25-busca button { width:100%; }
+ .cf-fluxo25 .cf25-formulario button[type="submit"] { justify-self:stretch; width:100%; }
+}

@@ -1,0 +1,30 @@
+.fech-painel { background: var(--card-background, #fff); color: inherit; border: 1px solid #d8dee7; border-radius: 14px; padding: 24px; margin: 24px 0; }
+.fech-titulo h2 { margin: 6px 0; font-size: 1.35rem; }
+.fech-titulo p { margin: 8px 0 18px; line-height: 1.5; color: #526178; }
+.fech-etiqueta { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #526178; }
+.fech-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; margin: 16px 0 24px; }
+.fech-resumo > div { background: #f5f7fb; border: 1px solid #e0e6ee; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 3px; }
+.fech-resumo strong { font-size: 1.45rem; color: #1d2d44; }
+.fech-resumo span { font-size: .82rem; color: #59677a; }
+.fech-tabela-rolagem { overflow-x: auto; margin: 16px 0; }
+.fech-tabela { width: 100%; border-collapse: collapse; min-width: 570px; }
+.fech-tabela th, .fech-tabela td { text-align: left; padding: 12px; border-bottom: 1px solid #e4e8ef; }
+.fech-tabela th { font-size: .84rem; background: #f5f7fb; color: #304157; }
+.fech-tabela button { border: 1px solid #abb9ca; border-radius: 8px; padding: 7px 13px; background: #fff; color: #24354b; cursor: pointer; }
+.fech-status { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: .79rem; font-weight: 600; white-space: nowrap; }
+.fech-status-feito { background: #e4f3e8; color: #22613a; }
+.fech-status-pendente { background: #fff2d9; color: #755016; }
+.fech-status-ausente { background: #fce8e8; color: #923d3d; }
+.fech-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 1px solid #e4e8ef; padding-top: 20px; }
+.fech-campo { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.fech-campo label { font-size: .88rem; font-weight: 650; }
+.fech-campo select, .fech-campo input { padding: 11px; border: 1px solid #b9c5d4; border-radius: 9px; background: #fff; color: #1d2d44; min-width: 0; font: inherit; }
+.fech-campo-evento { max-width: 640px; }
+.fech-campo-largo, .fech-acoes { grid-column: 1 / -1; }
+.fech-acoes { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.fech-acoes button { background: #a3282d; color: #fff; padding: 11px 17px; border: 0; border-radius: 9px; font-weight: 650; cursor: pointer; }
+.fech-acoes button:disabled { opacity: .55; cursor: not-allowed; }
+.fech-aviso { padding: 12px 14px; border-left: 3px solid #b07624; background: #fff8eb; color: #6f4c1b; margin: 14px 0; line-height: 1.5; }
+.fech-mensagem { padding: 10px 14px; background: #eff5fb; border: 1px solid #c5d9ef; border-radius: 9px; margin-top: 16px; }
+.fech-rodape { color: #526178; font-size: .83rem; margin-bottom: 0; margin-top: 16px; line-height: 1.5; }
+@media (max-width: 640px) { .fech-painel { padding: 14px; } .fech-form { grid-template-columns: 1fr; } }

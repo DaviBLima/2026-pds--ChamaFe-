@@ -1,0 +1,767 @@
+/* ==========================================
+   CHAMAFÉ - PÁGINA DE EQUIPES
+========================================== */
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f4f5f7;
+  color: #252525;
+  box-sizing: border-box;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.equipes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.equipes-header h1 {
+  margin: 0 0 8px;
+  color: #242424;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.equipes-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   BOTÃO PRINCIPAL
+========================================== */
+
+:is(
+  .nova-escala-button,
+  .nova-equipe-button,
+  .equipes-novo-button,
+  .equipes-adicionar,
+  .btn-escalar
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 11px 20px;
+  border: 1px solid #c94b00;
+  border-radius: 8px;
+  background: #c94b00;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+:is(
+  .nova-escala-button,
+  .nova-equipe-button,
+  .equipes-novo-button,
+  .equipes-adicionar,
+  .btn-escalar
+):hover {
+  background: #a63e00;
+  border-color: #a63e00;
+}
+
+/* ==========================================
+   INDICADORES
+========================================== */
+
+:is(
+  .equipes-resumo,
+  .equipes-indicadores,
+  .equipes-stats,
+  .equipes-cards
+) {
+  display: grid;
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+:is(
+  .equipes-resumo-card,
+  .equipes-indicador,
+  .equipes-stat-card,
+  .equipes-info-card
+) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+:is(
+  .equipes-resumo-card,
+  .equipes-indicador,
+  .equipes-stat-card,
+  .equipes-info-card
+) span {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+:is(
+  .equipes-resumo-card,
+  .equipes-indicador,
+  .equipes-stat-card,
+  .equipes-info-card
+) strong {
+  display: block;
+  color: #292929;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   CONTAINER DA LISTAGEM
+========================================== */
+
+:is(
+  .equipes-card,
+  .equipes-lista,
+  .equipes-section,
+  .equipes-listagem
+) {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+:is(
+  .equipes-card-header,
+  .equipes-lista-header,
+  .equipes-section-header
+) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #ebebeb;
+}
+
+:is(
+  .equipes-card-header,
+  .equipes-lista-header,
+  .equipes-section-header
+) h2 {
+  margin: 0;
+  color: #292929;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:is(
+  .equipes-card-header,
+  .equipes-lista-header,
+  .equipes-section-header
+) span {
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   TABELA
+========================================== */
+
+:is(
+  .equipes-table-container,
+  .equipes-tabela-container,
+  .equipes-table-wrapper
+) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: #fff;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) thead {
+  background: #f9fafb;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) th {
+  padding: 16px 19px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) td {
+  padding: 17px 19px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) tbody tr {
+  transition: background 0.15s ease;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) tbody tr:hover {
+  background: #fafafa;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) tbody tr:last-child td {
+  border-bottom: none;
+}
+
+:is(
+  .equipes-page,
+  .equipes-container,
+  .pagina-equipes,
+  .equipes-wrapper
+) td strong {
+  color: #292929;
+  font-weight: 600;
+}
+
+/* ==========================================
+   INDICADORES DE RECICLAGEM
+========================================== */
+
+:is(
+  .reciclagem-valida,
+  .equipe-apto,
+  .equipes-status-valido
+) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:is(
+  .reciclagem-invalida,
+  .equipe-inapto,
+  .equipes-status-invalido
+) {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   BOTÕES DA TABELA
+========================================== */
+
+:is(
+  .equipes-acoes,
+  .escala-acoes,
+  .equipes-table-actions
+) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+:is(
+  .equipes-acoes,
+  .escala-acoes,
+  .equipes-table-actions
+) button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+:is(
+  .equipe-ver,
+  .escala-ver,
+  .equipes-ver
+) {
+  border: 1px solid #9ca3af;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+:is(
+  .equipe-ver,
+  .escala-ver,
+  .equipes-ver
+):hover {
+  background: #e5e7eb;
+}
+
+:is(
+  .equipe-editar,
+  .escala-editar,
+  .equipes-editar
+) {
+  border: 1px solid #f5c29e;
+  background: #fff1e6;
+  color: #a63d00;
+}
+
+:is(
+  .equipe-editar,
+  .escala-editar,
+  .equipes-editar
+):hover {
+  background: #ffe1cb;
+}
+
+:is(
+  .equipe-remover,
+  .escala-remover,
+  .equipes-excluir,
+  .equipes-remover
+) {
+  border: 1px solid #fecaca;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+:is(
+  .equipe-remover,
+  .escala-remover,
+  .equipes-excluir,
+  .equipes-remover
+):hover {
+  background: #fecaca;
+}
+
+/* ==========================================
+   ESTADO VAZIO
+========================================== */
+
+:is(
+  .equipes-empty,
+  .equipes-vazio,
+  .equipes-sem-registros
+) {
+  padding: 64px 24px;
+  text-align: center;
+}
+
+:is(
+  .equipes-empty,
+  .equipes-vazio,
+  .equipes-sem-registros
+) h3 {
+  margin: 0 0 9px;
+  color: #333;
+  font-size: 17px;
+}
+
+:is(
+  .equipes-empty,
+  .equipes-vazio,
+  .equipes-sem-registros
+) p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* ==========================================
+   MODAL
+========================================== */
+
+:is(
+  .equipes-overlay,
+  .equipes-modal-overlay,
+  .escala-overlay
+) {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+:is(
+  .equipes-modal,
+  .equipes-formulario,
+  .escala-modal
+) {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+}
+
+:is(
+  .equipes-modal-header,
+  .equipes-formulario-header,
+  .escala-modal-header
+) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+:is(
+  .equipes-modal-header,
+  .equipes-formulario-header,
+  .escala-modal-header
+) h2 {
+  margin: 0 0 8px;
+  color: #242424;
+  font-size: 22px;
+}
+
+:is(
+  .equipes-modal-header,
+  .equipes-formulario-header,
+  .escala-modal-header
+) p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* ==========================================
+   CAMPOS
+========================================== */
+
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) label {
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) input,
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) select,
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #333;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) input:focus,
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) select:focus,
+:is(
+  .equipes-campo,
+  .equipes-form-group,
+  .escala-campo
+) textarea:focus {
+  border-color: #c94b00;
+  box-shadow: 0 0 0 3px rgba(201, 75, 0, 0.1);
+}
+
+.equipes-duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ==========================================
+   BOTÕES DO FORMULÁRIO
+========================================== */
+
+:is(
+  .equipes-modal-botoes,
+  .equipes-formulario-botoes,
+  .escala-modal-botoes
+) {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+:is(
+  .equipes-salvar,
+  .escala-salvar
+) {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #c94b00;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:is(
+  .equipes-cancelar,
+  .escala-cancelar
+) {
+  padding: 11px 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #444;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:is(
+  .equipes-fechar,
+  .escala-fechar
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #555;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1200px) {
+  :is(
+    .equipes-resumo,
+    .equipes-indicadores,
+    .equipes-stats,
+    .equipes-cards
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :is(
+    .equipes-page,
+    .equipes-container,
+    .pagina-equipes,
+    .equipes-wrapper
+  ) {
+    padding: 20px;
+  }
+
+  .equipes-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .equipes-header h1 {
+    font-size: 26px;
+  }
+
+  :is(
+    .nova-escala-button,
+    .nova-equipe-button,
+    .equipes-novo-button,
+    .equipes-adicionar,
+    .btn-escalar
+  ) {
+    width: 100%;
+  }
+
+  :is(
+    .equipes-page,
+    .equipes-container,
+    .pagina-equipes,
+    .equipes-wrapper
+  ) table {
+    min-width: 690px;
+  }
+
+  .equipes-duas-colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  :is(
+    .equipes-resumo,
+    .equipes-indicadores,
+    .equipes-stats,
+    .equipes-cards
+  ) {
+    grid-template-columns: 1fr;
+  }
+
+  :is(
+    .equipes-modal,
+    .equipes-formulario,
+    .escala-modal
+  ) {
+    padding: 20px;
+  }
+
+  :is(
+    .equipes-modal-botoes,
+    .equipes-formulario-botoes,
+    .escala-modal-botoes
+  ) {
+    flex-direction: column-reverse;
+  }
+
+  :is(
+    .equipes-modal-botoes,
+    .equipes-formulario-botoes,
+    .escala-modal-botoes
+  ) button {
+    width: 100%;
+  }
+}
+/* CHAMAFE_LEGADO_MENTORIA_23B: explicação da origem da coluna Reciclagem. */
+.equipes-aviso-origem { padding:15px 18px; border-left:4px solid #8b2439; background:#fff8eb; color:#493524; border-radius:7px; line-height:1.6; margin:18px 0; font-size:1rem; }

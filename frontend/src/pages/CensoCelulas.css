@@ -1,0 +1,484 @@
+.censo-page {
+  min-height: 100vh;
+
+  padding: 35px;
+
+  background-color: #f4f5f7;
+}
+
+/* CABEÇALHO */
+
+.censo-header {
+  margin-bottom: 30px;
+}
+
+.censo-header h1 {
+  margin: 4px 0 5px;
+
+  color: #222222;
+
+  font-size: 30px;
+}
+
+.censo-header p {
+  margin: 0;
+
+  color: #777777;
+}
+
+.censo-subtitulo {
+  color: #a54100;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+/* CARDS */
+
+.censo-cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 18px;
+}
+
+.censo-card {
+  padding: 22px;
+
+  background-color: white;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.censo-card > span {
+  display: block;
+
+  color: #666666;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.censo-card > strong {
+  display: block;
+
+  margin: 12px 0 5px;
+
+  color: #222222;
+
+  font-size: 34px;
+}
+
+.censo-card small {
+  color: #999999;
+
+  font-size: 12px;
+}
+
+.censo-numero-negativo {
+  color: #b91c1c !important;
+}
+
+/* MINI CARDS */
+
+.censo-mini-cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 25px;
+}
+
+.censo-mini-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  min-height: 68px;
+
+  padding: 16px 18px;
+
+  background-color: white;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+}
+
+.censo-mini-card > span {
+  color: #777777;
+
+  font-size: 12px;
+}
+
+.censo-mini-card > strong {
+  color: #333333;
+
+  font-size: 20px;
+}
+
+.censo-entrada {
+  color: #166534 !important;
+
+  font-weight: 700;
+}
+
+.censo-saida {
+  color: #b91c1c !important;
+
+  font-weight: 700;
+}
+
+.censo-variacao-positiva {
+  color: #166534 !important;
+}
+
+.censo-variacao-negativa {
+  color: #b91c1c !important;
+}
+
+/* GRID */
+
+.censo-grid {
+  display: grid;
+
+  grid-template-columns:
+    1.4fr 1fr;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+/* PAINEL */
+
+.censo-painel {
+  overflow: hidden;
+
+  background-color: white;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.censo-painel-header {
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.censo-painel-header h2 {
+  margin: 0 0 4px;
+
+  color: #333333;
+
+  font-size: 18px;
+}
+
+.censo-painel-header p {
+  margin: 0;
+
+  color: #999999;
+
+  font-size: 12px;
+}
+
+/* EMPTY */
+
+.censo-empty {
+  padding: 55px 20px;
+
+  text-align: center;
+}
+
+.censo-empty h3 {
+  margin: 0;
+
+  color: #444444;
+
+  font-size: 15px;
+}
+
+/* RANKING */
+
+.censo-ranking {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.censo-ranking-item {
+  display: grid;
+
+  grid-template-columns:
+    40px 1fr auto;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 16px 22px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.censo-ranking-item:last-child {
+  border-bottom: none;
+}
+
+.censo-ranking-item:hover {
+  background-color: #fafafa;
+}
+
+.censo-ranking-posicao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 50%;
+
+  background-color: #f3f4f6;
+
+  color: #555555;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.censo-ranking-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.censo-ranking-info strong {
+  color: #333333;
+
+  font-size: 14px;
+}
+
+.censo-ranking-info span {
+  color: #888888;
+
+  font-size: 11px;
+}
+
+.censo-ranking-total {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 2px;
+}
+
+.censo-ranking-total strong {
+  color: #a54100;
+
+  font-size: 20px;
+}
+
+.censo-ranking-total span {
+  color: #999999;
+
+  font-size: 10px;
+}
+
+/* REGIÕES */
+
+.censo-regioes {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.censo-regiao-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 17px 22px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.censo-regiao-item:last-child {
+  border-bottom: none;
+}
+
+.censo-regiao-item > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.censo-regiao-item > div strong {
+  color: #333333;
+
+  font-size: 14px;
+}
+
+.censo-regiao-item > div span {
+  color: #999999;
+
+  font-size: 11px;
+}
+
+.censo-regiao-membros {
+  color: #a54100;
+
+  font-size: 13px;
+}
+
+/* HISTÓRICO */
+
+.censo-historico-painel {
+  margin-bottom: 20px;
+}
+
+.censo-historico-tabela {
+  width: 100%;
+}
+
+.censo-historico-cabecalho,
+.censo-historico-linha {
+  display: grid;
+
+  grid-template-columns:
+    1.5fr 1fr 1fr 1fr;
+
+  gap: 15px;
+
+  align-items: center;
+
+  padding: 14px 22px;
+}
+
+.censo-historico-cabecalho {
+  background-color: #fafafa;
+
+  border-bottom: 1px solid #eeeeee;
+
+  color: #777777;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.censo-historico-linha {
+  border-bottom: 1px solid #eeeeee;
+
+  font-size: 13px;
+}
+
+.censo-historico-linha:last-child {
+  border-bottom: none;
+}
+
+.censo-historico-linha:hover {
+  background-color: #fafafa;
+}
+
+.censo-historico-linha > strong {
+  color: #333333;
+
+  text-transform: capitalize;
+}
+
+.censo-saldo-positivo {
+  color: #166534;
+
+  font-weight: 700;
+}
+
+.censo-saldo-negativo {
+  color: #b91c1c;
+
+  font-weight: 700;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+  .censo-cards,
+  .censo-mini-cards {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .censo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .censo-page {
+    padding: 20px;
+  }
+
+  .censo-cards,
+  .censo-mini-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .censo-historico-cabecalho,
+  .censo-historico-linha {
+    grid-template-columns:
+      1.3fr 1fr 1fr 1fr;
+
+    padding: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .censo-historico-tabela {
+    overflow-x: auto;
+  }
+
+  .censo-historico-cabecalho,
+  .censo-historico-linha {
+    min-width: 520px;
+  }
+
+  .censo-ranking-item {
+    grid-template-columns:
+      32px 1fr;
+  }
+
+  .censo-ranking-total {
+    grid-column: 2;
+
+    align-items: flex-start;
+  }
+
+  .censo-regiao-item {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+}

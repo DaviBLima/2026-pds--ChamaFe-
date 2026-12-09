@@ -1,0 +1,50 @@
+/* Filtro de eventos — ChamaFé. Classes isoladas para não alterar Equipes.css. */
+.equipes-filtro-evento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 16px 0 22px;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.equipes-filtro-evento__controle {
+  display: flex;
+  flex-direction: column;
+  min-width: min(100%, 280px);
+  flex: 1 1 360px;
+  gap: 7px;
+}
+.equipes-filtro-evento__controle label {
+  font-size: .93rem;
+  font-weight: 700;
+}
+.equipes-filtro-evento__controle select {
+  width: 100%;
+  max-width: 620px;
+  min-height: 42px;
+  border: 1px solid #9097a3;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2532;
+  padding: 9px 12px;
+  font: inherit;
+}
+.equipes-filtro-evento__controle select:focus-visible {
+  outline: 3px solid #7bb7fc;
+  outline-offset: 2px;
+}
+.equipes-filtro-evento__resumo {
+  flex: 0 1 280px;
+  margin: 0;
+  opacity: .82;
+  font-size: .91rem;
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .equipes-filtro-evento { padding: 14px; }
+  .equipes-filtro-evento__controle { min-width: 100%; }
+}

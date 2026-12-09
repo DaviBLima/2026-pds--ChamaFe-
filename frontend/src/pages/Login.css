@@ -1,0 +1,154 @@
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+}
+
+/* LADO ESQUERDO */
+
+.login-banner {
+  width: 50%;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 60px;
+
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #5c1a00,
+    #a63800,
+    #e65c00
+  );
+}
+
+.login-banner-content {
+  max-width: 500px;
+}
+
+.login-banner h1 {
+  font-size: 56px;
+  margin-bottom: 15px;
+}
+
+.login-banner p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* LADO DIREITO */
+
+.login-area {
+  width: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+
+  background-color: white;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.login-description {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-group input {
+  padding: 13px;
+
+  border: 1px solid #cccccc;
+  border-radius: 7px;
+
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #d65300;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  font-size: 14px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgot-password {
+  border: none;
+  background: none;
+
+  color: #b84600;
+
+  cursor: pointer;
+}
+
+.login-button {
+  width: 100%;
+
+  padding: 13px;
+
+  border: none;
+  border-radius: 7px;
+
+  background-color: #c94b00;
+  color: white;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background-color: #9e3b00;
+}
+
+/* CELULAR */
+
+@media (max-width: 800px) {
+  .login-banner {
+    display: none;
+  }
+
+  .login-area {
+    width: 100%;
+  }
+}

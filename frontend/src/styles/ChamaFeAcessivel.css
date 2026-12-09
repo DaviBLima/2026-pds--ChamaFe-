@@ -1,0 +1,426 @@
+/*
+  ChamaFé | Interface clara e acessível v19
+  Camada visual. Carregar depois dos estilos atuais.
+  Não oculta ações, não muda permissões e não depende de JavaScript.
+*/
+:root {
+  color-scheme: light;
+  --cf19-bg: #f4f6f9;
+  --cf19-paper: #ffffff;
+  --cf19-text: #192b3d;
+  --cf19-secondary: #40556d;
+  --cf19-line: #c2ccd8;
+  --cf19-light-line: #dce3eb;
+  --cf19-burgundy: #852034;
+  --cf19-burgundy-hover: #671527;
+  --cf19-burgundy-light: #fff0f2;
+  --cf19-navy: #1d2c3c;
+  --cf19-active: #a22f43;
+  --cf19-focus: #0967c5;
+  --cf19-radius: 12px;
+  --cf19-menu-width: 266px;
+}
+
+/* 1. Legibilidade consistente em telas grandes, pequenas e com zoom. */
+html { font-size: 112.5%; /* base de 18px nos navegadores padrão */ }
+body, #root {
+  color: var(--cf19-text);
+  background: var(--cf19-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body { overflow-wrap: break-word; }
+:where(button, input, select, textarea) { font: inherit; }
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--cf19-focus) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px white !important;
+}
+:where(button, input, select, textarea, a) { touch-action: manipulation; }
+:where(p, li, label, td, th) { line-height: 1.55; }
+:where(p, td, th, li) { overflow-wrap: anywhere; }
+::selection { color: #092746; background: #d8e8fb; }
+::placeholder { color: #506176; opacity: 1; }
+
+/* 2. Menu lateral: um item por linha, visual de seleção inequívoco. */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--cf19-menu-width);
+  height: 100vh;
+  height: 100dvh;
+  padding: 20px 14px 16px;
+  color: white;
+  background: var(--cf19-navy);
+  border-right: 1px solid #31465b;
+  z-index: 5;
+}
+.sidebar-logo { padding: 8px 12px 18px; border-bottom: 1px solid #566a7c; }
+.sidebar-logo h2 { margin: 0 0 5px; font-size: 1.6rem; line-height: 1.25; color: white; }
+.sidebar-logo span { font-size: .92rem; color: #deebf5; }
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  margin-top: 15px;
+  padding: 0 4px 8px 0;
+  overflow-y: auto;
+  scrollbar-width: auto;
+}
+.sidebar .menu-item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border-left: 4px solid transparent;
+  background: transparent;
+  color: #f2f6fa;
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: normal;
+}
+.sidebar .menu-item:hover { color: white; background: #32485e; }
+.sidebar .menu-item.active,
+.sidebar .menu-item[aria-current="page"] {
+  color: white;
+  background: var(--cf19-active);
+  border-left-color: #ffe1a5;
+  font-weight: 750;
+}
+.sidebar-footer { border-top: 1px solid #566a7c; padding: 15px 8px 0; }
+.sidebar-footer p { color: #dce7ef; font-size: .92rem; }
+.sidebar .logout-button {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid #b5c7d8;
+  border-radius: 9px;
+  color: white;
+  background: transparent;
+  font-size: .98rem;
+  font-weight: 700;
+}
+.sidebar .logout-button:hover { background: #32485e; }
+.main-layout { background: var(--cf19-bg); min-width: 0; }
+.main-area { margin-left: var(--cf19-menu-width); min-width: 0; }
+
+/* 3. Cabeçalho e ações de conta: primeiro identificação, depois atalhos. */
+.cf-acesso-autenticado { min-height: 100vh; color: var(--cf19-text); background: var(--cf19-bg); }
+.cf-acesso-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px clamp(16px, 2.4vw, 36px);
+  background: white;
+  border-bottom: 2px solid var(--cf19-light-line);
+}
+.cf-acesso-barra > strong {
+  flex: 0 1 auto;
+  color: var(--cf19-burgundy);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.cf-acesso-barra > span {
+  flex: 1 1 calc(100% - 190px);
+  min-width: 160px;
+  color: var(--cf19-secondary);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.cf-acesso-barra button {
+  flex: 1 1 155px;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 2px solid var(--cf19-burgundy);
+  border-radius: 9px;
+  background: var(--cf19-burgundy);
+  color: white;
+  font-size: .95rem;
+  line-height: 1.35;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cf-acesso-barra button.cf-acesso-botao-sec {
+  background: #f4f7fa;
+  border-color: #a8b9ca;
+  color: #19354b;
+}
+.cf-acesso-barra button.cf-acesso-botao-sec:hover { background: #e5edf6; border-color: #748da7; }
+.cf-acesso-barra > button:last-child { background: var(--cf19-burgundy); color: white; border-color: var(--cf19-burgundy); }
+.cf-acesso-barra > button:last-child:hover { background: var(--cf19-burgundy-hover); }
+
+/* Evita que o cabeçalho fique atrás do menu lateral nas telas internas. */
+@supports selector(:has(*)) {
+  .cf-acesso-autenticado:has(.sidebar) > .cf-acesso-barra {
+    padding-left: calc(var(--cf19-menu-width) + 22px);
+  }
+  .cf-acesso-autenticado:has(.sidebar) > .cf-acesso-barra > strong {
+    display: none; /* marca já está escrita por extenso na barra lateral */
+  }
+}
+
+/* 4. Área principal: largura de leitura, títulos e espaço respirável. */
+.cf-acesso-conteudo, .cf-cadastro, .cf-operacao, .cf-modulos,
+.main-area > :where(div, main, section) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cf-acesso-conteudo, .cf-cadastro, .cf-operacao, .cf-modulos {
+  width: min(100%, 1160px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 30px clamp(18px, 3vw, 38px) 54px;
+  color: var(--cf19-text);
+}
+.cf-acesso-conteudo h2, .cf-operacao h2, .cf-modulos h2,
+.eventos-header h1, .dashboard-header h1 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #172b40;
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  line-height: 1.25;
+}
+.cf-acesso-conteudo h3, .cf-operacao h3, .cf-modulos h3,
+.cf-cadastro-form h3 { color: #21354a; font-size: 1.25rem; line-height: 1.35; }
+.cf-acesso-conteudo > p, .cf-operacao > p, .cf-modulos > p {
+  max-width: 72ch;
+  margin-bottom: 18px;
+  color: var(--cf19-secondary);
+  font-size: 1rem;
+}
+.cf-acesso-observacao, .cf-operacao-nota, .cf-modulos-nota,
+.cf-cadastro-rodape, .cf-cadastro small { color: var(--cf19-secondary); font-size: .93rem; opacity: 1; }
+
+/* 5. Formulários: uma coluna, campos grandes e rótulos acima. */
+.cf-acesso-login, .cf-acesso-cartao, .cf-operacao-formularios form,
+.eventos-card, .dashboard-panel, .dashboard-card,
+.fech-painel, .cf-modulos-indicador {
+  background: white;
+  border: 1px solid var(--cf19-light-line);
+  border-radius: var(--cf19-radius);
+  box-shadow: 0 3px 12px #172b4010;
+}
+.cf-acesso-cartao, .cf-operacao-formularios form { padding: clamp(18px, 2.5vw, 28px); gap: 18px; }
+.cf-cadastro-form { margin: 22px 0 28px; max-width: 810px; }
+.cf-cadastro-campos, .cf-acesso-duas,
+.cf-operacao-formularios, .cf-modulos-form, .fech-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.cf-acesso-login { width: min(95vw, 490px); padding: clamp(20px, 4vw, 34px); }
+.cf-acesso-raiz label, .cf-acesso-conteudo label,
+.cf-operacao label, .cf-modulos label, .fech-campo label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #20364e;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.cf-acesso-raiz :where(input, select, textarea),
+.cf-acesso-conteudo :where(input, select, textarea),
+.cf-operacao :where(input, select, textarea),
+.cf-modulos :where(input, select, textarea),
+.fech-form :where(input, select, textarea),
+:where(.eventos-page, .dashboard-page) :where(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: white;
+  border: 2px solid #a3b4c4;
+  border-radius: 9px;
+  color: var(--cf19-text);
+  font-size: 1rem;
+}
+.cf-acesso-conteudo :where(input, select, textarea):focus-visible,
+.cf-acesso-raiz :where(input, select, textarea):focus-visible {
+  border-color: var(--cf19-focus);
+}
+.cf-operacao textarea, .cf-acesso-conteudo textarea { min-height: 112px; resize: vertical; }
+
+/* 6. Botões: cor principal só para ação principal, exclusão claramente distinta. */
+:where(.cf-acesso-raiz, .cf-acesso-conteudo, .cf-operacao, .cf-modulos, .fech-painel,
+.eventos-page, .dashboard-page) button {
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+  cursor: pointer;
+}
+.cf-acesso-login button, .cf-cadastro-form button[type="submit"],
+.cf-operacao-formularios form button[type="submit"] {
+  background: var(--cf19-burgundy);
+  color: white;
+  border: 2px solid var(--cf19-burgundy);
+}
+.cf-acesso-login button:hover, .cf-cadastro-form button[type="submit"]:hover {
+  background: var(--cf19-burgundy-hover);
+}
+.cf-cadastro .cf-cadastro-secundario, .cf-acesso-botao-sec {
+  background: #f4f7fa;
+  color: #203b55;
+  border: 2px solid #a9bbc9;
+}
+.cf-cadastro .cf-cadastro-perigo, .cf-operacao .cf-cadastro-perigo {
+  background: #ffffff;
+  border: 2px solid #9e2b3f;
+  color: #8a1a2f;
+}
+button:disabled, input:disabled, select:disabled {
+  cursor: not-allowed !important;
+  opacity: .64;
+}
+
+/* 7. Abas como etapas, com seleção além da cor (borda e peso). */
+.cf-cadastro-abas, .cf-modulos-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 25px;
+}
+.cf-cadastro-abas button, .cf-modulos-abas button {
+  flex: 0 1 auto;
+  min-height: 50px;
+  padding: 11px 20px;
+  background: #fff;
+  color: #223b52;
+  border: 2px solid #b2bfce;
+  border-radius: 9px;
+}
+.cf-cadastro-abas button.cf-cadastro-ativa,
+.cf-modulos-abas button[aria-current="page"] {
+  background: var(--cf19-burgundy);
+  color: #fff;
+  border-color: var(--cf19-burgundy);
+  box-shadow: inset 0 -4px 0 #fbd5dc;
+  font-weight: 800;
+}
+.cf-cadastro-abas button:hover:not(.cf-cadastro-ativa) { background: #e9f0f7; }
+.cf-cadastro-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cf-cadastro-acoes button { min-height: 46px; }
+.cf-cadastro-pesquisa { max-width: 560px; }
+.cf-cadastro-rodape { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--cf19-light-line); }
+
+/* 8. Listas e tabelas com linhas separadas e títulos sempre legíveis. */
+.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border: 1px solid var(--cf19-line);
+  border-radius: var(--cf19-radius);
+  background: white;
+}
+:where(.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container) table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+:where(.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container) :where(th, td) {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--cf19-light-line);
+  text-align: left;
+  vertical-align: middle;
+  font-size: .96rem;
+  line-height: 1.5;
+}
+:where(.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container) th {
+  background: #e9eff5;
+  color: #193348;
+  font-weight: 800;
+}
+:where(.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container) tbody tr:nth-child(even) { background: #f7f9fb; }
+:where(.cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela,
+.fech-tabela-rolagem, .eventos-table-container) tbody tr:hover { background: #eaf2fc; }
+
+/* 9. Mensagens completas: bordas, textos e fundos distintos. */
+:where(.cf-acesso-aviso, .cf-operacao-aviso, .cf-modulos-aviso, .fech-mensagem) {
+  padding: 15px 18px;
+  background: #eaf7ef;
+  color: #16452f;
+  border: 2px solid #8dbda0;
+  border-left: 6px solid #226c45;
+  border-radius: 9px;
+  font-weight: 650;
+}
+:where(.cf-acesso-erro, .cf-operacao-erro, .cf-modulos-erro, [role="alert"]) {
+  padding: 15px 18px;
+  background: #fff1f3;
+  color: #842335;
+  border: 2px solid #d9a3ae;
+  border-left: 6px solid #9c263c;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+/* 10. Outras telas preservam leitura e evitam dashboards comprimidos. */
+.dashboard-page, .eventos-page { padding: clamp(18px, 2.5vw, 36px); }
+.dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+.dashboard-cards, .dashboard-mini-cards, .eventos-resumo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.dashboard-card-title, .dashboard-mini-card span, .eventos-resumo-card span {
+  color: var(--cf19-secondary);
+  font-size: .95rem;
+}
+.eventos-table th, .eventos-table td { font-size: .96rem; }
+.evento-status, .evento-tipo { font-size: .88rem; }
+.eventos-acoes button { min-height: 46px; font-size: .95rem; }
+
+/* 11. Reorganizar sem cortar texto quando há zoom ou celular. */
+@media (max-width: 1080px) {
+  .cf-acesso-barra > span { flex-basis: 100%; }
+  .dashboard-cards, .dashboard-mini-cards, .eventos-resumo { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .sidebar { position: static; width: 100%; height: auto; padding: 15px; }
+  .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    margin-top: 12px;
+    gap: 7px;
+  }
+  .sidebar .menu-item { min-height: 50px; }
+  .sidebar-footer { display: none; }
+  .main-area { margin-left: 0; }
+  .cf-acesso-barra { padding: 14px 18px; }
+  @supports selector(:has(*)) {
+    .cf-acesso-autenticado:has(.sidebar) > .cf-acesso-barra { padding-left: 18px; }
+  }
+  .cf-acesso-barra > span { flex: 1 1 100%; }
+  .cf-acesso-barra button { flex: 1 1 190px; }
+  .cf-acesso-conteudo, .cf-cadastro, .cf-operacao, .cf-modulos { padding: 22px 16px 42px; }
+}
+@media (max-width: 560px) {
+  .sidebar-menu { grid-template-columns: minmax(0, 1fr); }
+  .cf-acesso-barra > strong, .cf-acesso-barra > span { flex-basis: 100%; }
+  .cf-acesso-barra button { flex-basis: 100%; }
+  .cf-cadastro-abas button { flex: 1 1 120px; }
+  .cf-cadastro-acoes button { flex: 1 1 auto; }
+  .cf-acesso-conteudo, .cf-cadastro, .cf-operacao, .cf-modulos { padding-inline: 14px; }
+  .cf-acesso-tabela, .cf-operacao-tabela, .cf-modulos-tabela { scrollbar-width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --cf19-line: #65788d; --cf19-light-line: #869aad; --cf19-secondary: #263a51; }
+  .cf-acesso-cartao, .cf-operacao-formularios form { border-width: 2px; }
+}

@@ -1,0 +1,44 @@
+.cf-pessoa { max-width: 1100px; width: 100%; margin-inline: auto; }
+.cf-pessoa-cartao { margin: 1.1rem 0; padding: 1.25rem; border: 1px solid #d5dce5; border-radius: 12px; background: #fff; color: #1a2b3a; }
+.cf-pessoa-cartao h3 { margin-top: 0; }
+.cf-pessoa-form { display: flex; align-items: flex-end; gap: .8rem; flex-wrap: wrap; margin: .7rem 0; }
+.cf-pessoa-form label { display: grid; gap: .35rem; min-width: 220px; flex: 1; }
+.cf-pessoa-form input { padding: .65rem; border-radius: 7px; border: 1px solid #9aa9bd; font: inherit; }
+.cf-pessoa button { padding: .55rem .8rem; border-radius: 7px; cursor: pointer; }
+.cf-pessoa button:disabled { opacity: .5; cursor: not-allowed; }
+.cf-pessoa-nota { color: #526276; font-size: .88rem; }
+.cf-pessoa-erro { color: #a31021; font-weight: 600; }
+.cf-pessoa-aviso { color: #0e6c37; font-weight: 600; }
+.cf-pessoa-rolagem { max-width: 100%; overflow-x: auto; }
+.cf-pessoa table { width: 100%; border-collapse: collapse; }
+.cf-pessoa th, .cf-pessoa td { padding: .6rem; text-align: left; border-bottom: 1px solid #e3e8f0; }
+
+/* Etapa 27 — interface de inscrição simples e legível em qualquer idade */
+.cf-pessoa { max-width: 1160px; }
+.cf-pessoa-titulo { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.cf-pessoa-titulo h2 { font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: .25rem; }
+.cf-pessoa-cartao { margin: 1.25rem 0; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid #bdc8d6; border-radius: 16px; }
+.cf-pessoa-cartao h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.cf-pessoa-form { display: flex; flex-direction: column; align-items: stretch; max-width: 560px; }
+.cf-pessoa-form label, .cf-pessoa-responsavel label { display: grid; gap: .4rem; font-weight: 700; color: #203149; }
+.cf-pessoa-form input, .cf-pessoa-responsavel input { min-height: 48px; width: 100%; font-size: 1rem; border: 1px solid #8292a8; border-radius: 9px; padding: .7rem; }
+.cf-pessoa button { min-height: 48px; padding: .75rem 1rem; font-size: 1rem; font-weight: 700; border-radius: 10px; }
+.cf-pessoa button:focus-visible, .cf-pessoa input:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+.cf-pessoa-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px),1fr)); gap: 1rem; padding-top: .5rem; }
+.cf-pessoa-evento { border: 1px solid #c7cfda; border-radius: 14px; padding: 1.1rem; background: #fff; display: flex; flex-direction: column; align-items: stretch; gap: .35rem; }
+.cf-pessoa-evento h4 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
+.cf-pessoa-evento p { margin: .3rem 0; line-height: 1.5; }
+.cf-pessoa-evento-cabecalho { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem; justify-content: space-between; }
+.cf-pessoa-etiqueta { background: #d9f1df; color: #13582e; padding: .3rem .65rem; font-weight: 700; border-radius: 7px; font-size: .9rem; }
+.cf-pessoa-vagas { color: #24364d; font-weight: 700; }
+.cf-pessoa-ja { border-left: 4px solid #087346; padding: .6rem .7rem; background: #e9f7ef; color: #13492d; font-weight: 700; }
+.cf-pessoa-responsavel { display: grid; gap: .45rem; margin: .5rem 0; }
+.cf-pessoa-nota { font-size: .95rem; color: #40546a; }
+.cf-pessoa-dado { display: grid; gap: .15rem; }
+.cf-pessoa-principal, .cf-pessoa-atualizar { background: #8c1734; color: #fff; border: 1px solid #76112b; }
+.cf-pessoa-secundario { color: #8c1734; background: #fff; border: 1px solid #8c1734; }
+.cf-pessoa-evento button { margin-top: auto; }
+.cf-pessoa-erro, .cf-pessoa-aviso { padding: .75rem 1rem; border-radius: 8px; font-size: 1rem; }
+.cf-pessoa-erro { background: #fff0f0; border: 1px solid #d6a0aa; }
+.cf-pessoa-aviso { background: #e8f7ed; border: 1px solid #9bd4b2; }
+@media (max-width: 620px) { .cf-pessoa-grade { grid-template-columns: 1fr; } .cf-pessoa-titulo button { width: 100%; } }

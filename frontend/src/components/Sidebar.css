@@ -1,0 +1,169 @@
+/* ChamaFe - menu unificado de alta legibilidade */
+.cf-app-com-menu {
+  --cf-menu-largura: 288px;
+  min-height: 100vh;
+  display: flex;
+  background: #f4f6f9;
+  color: #1c2c3d;
+}
+.cf-app-com-menu .cf-sidebar-unificada {
+  position: sticky;
+  top: 0;
+  flex: 0 0 var(--cf-menu-largura);
+  width: var(--cf-menu-largura);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 16px;
+  overflow: hidden;
+  background: #1e3041;
+  color: #fff;
+  border-right: 1px solid #4c6073;
+  box-sizing: border-box;
+  z-index: 2;
+}
+.cf-app-com-menu .cf-sidebar-unificada .sidebar-logo {
+  flex: 0 0 auto;
+  padding: 6px 10px 16px;
+  border-bottom: 1px solid #50657a;
+}
+.cf-app-com-menu .cf-sidebar-unificada .sidebar-logo h2 { margin: 0; color: #fff; font-size: 1.7rem; line-height: 1.2; }
+.cf-app-com-menu .cf-sidebar-unificada .sidebar-logo span { color: #e0ebf5; font-size: .91rem; }
+.cf-app-com-menu .cf-sidebar-identidade {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 11px;
+  margin: 12px 2px 5px;
+  border-radius: 10px;
+  border: 1px solid #61758a;
+  background: #2b4257;
+  overflow-wrap: anywhere;
+}
+.cf-app-com-menu .cf-sidebar-identidade-titulo { color: #dbe7f3; font-size: .82rem; }
+.cf-app-com-menu .cf-sidebar-identidade strong { color: #fff; font-size: .94rem; font-weight: 650; }
+.cf-app-com-menu .cf-sidebar-papel { color: #fff1d5; font-size: .89rem; }
+.cf-app-com-menu .cf-sidebar-unificada .sidebar-menu {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  margin: 8px 0 0;
+  padding: 3px 3px 10px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.cf-app-com-menu .cf-sidebar-grupo {
+  display: block;
+  flex: 0 0 auto;
+  margin: 15px 8px 4px;
+  color: #d7e5f4;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.cf-app-com-menu .cf-sidebar-unificada .menu-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 2px solid transparent;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  color: #f4f8fb;
+  background: transparent;
+  font: inherit;
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+.cf-app-com-menu .cf-sidebar-unificada .menu-item:hover { background: #3a526a; color: white; }
+.cf-app-com-menu .cf-sidebar-unificada .menu-item.active,
+.cf-app-com-menu .cf-sidebar-unificada .menu-item[aria-current="page"] {
+  color: #fff;
+  background: #922f48;
+  border-left-color: #ffdc91;
+  font-weight: 800;
+}
+.cf-app-com-menu .cf-sidebar-unificada .menu-item:focus-visible,
+.cf-app-com-menu .cf-sidebar-unificada .logout-button:focus-visible {
+  outline: 3px solid #ffdc91;
+  outline-offset: 2px;
+}
+.cf-app-com-menu .cf-sidebar-unificada .sidebar-footer {
+  display: block;
+  flex: 0 0 auto;
+  padding: 14px 5px 0;
+  margin-top: 0;
+  border-top: 1px solid #5b7186;
+}
+.cf-app-com-menu .cf-sidebar-unificada .logout-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: #921d38;
+  border: 2px solid #f0c5ce;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cf-app-com-menu .cf-sidebar-unificada .logout-button:hover { background: #74172b; }
+.cf-app-com-menu .cf-app-conteudo {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+.cf-app-com-menu .main-layout .main-area { margin-left: 0 !important; min-width: 0; }
+@media (max-width: 900px) {
+  .cf-app-com-menu { display: flex; flex-direction: column; }
+  .cf-app-com-menu .cf-sidebar-unificada {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    position: static;
+    flex: 0 0 auto;
+    padding: 13px;
+    border-right: none;
+    border-bottom: 1px solid #576c82;
+  }
+  .cf-app-com-menu .cf-sidebar-unificada .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    max-height: 285px;
+    overflow-y: auto;
+    gap: 7px;
+  }
+  .cf-app-com-menu .cf-sidebar-unificada .sidebar-footer { display: block; }
+  .cf-app-com-menu .cf-sidebar-grupo { grid-column: 1 / -1; }
+  .cf-app-com-menu .cf-app-conteudo { min-height: 0; }
+}
+@media (max-width: 540px) {
+  .cf-app-com-menu .cf-sidebar-unificada .sidebar-menu { grid-template-columns: 1fr; max-height: 260px; }
+  .cf-app-com-menu .cf-sidebar-identidade { margin-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-app-com-menu * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* CHAMAFE_FLUXO_CLARO_25 — seção secundária de dados anteriores. */
+.cf-sidebar-unificada .cf-sidebar-legado { padding: 5px 2px; }
+.cf-sidebar-unificada .cf-sidebar-legado summary { padding: 13px 10px; min-height: 44px; box-sizing: border-box; color:#e3ecf4; font-weight: 650; font-size:.96rem; cursor:pointer; }
+.cf-sidebar-unificada .cf-sidebar-legado summary:focus-visible { outline:3px solid #ffdc91; outline-offset:2px; }
+.cf-sidebar-unificada .cf-sidebar-legado .menu-item { margin-top: 6px; }

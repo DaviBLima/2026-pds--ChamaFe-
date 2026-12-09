@@ -1,0 +1,27 @@
+/* Área de dados sensíveis, legível e com ações inequívocas */
+.cf-saude { max-width: 800px; }
+.cf-saude-privacidade { padding: 14px; background: #edf3f9; color: #243750; border-left: 4px solid #385b81; border-radius: 8px; }
+.cf-saude-form { display:grid; gap: 1.1rem; }
+.cf-saude-campo {display:grid; gap: .45rem;}
+.cf-saude-campo strong {font-size:1.04rem;color:#203149;}
+.cf-saude-campo small {font-size:.92rem;color:#40546a;line-height:1.4;}
+.cf-saude-campo input,.cf-saude-campo textarea {width:100%; padding: .85rem; min-height:50px; border:1px solid #8797aa; border-radius: 10px; font: inherit; font-size:1rem; background:#fff;color:#1e3041;}
+.cf-saude-campo textarea {min-height:100px; resize:vertical;}
+.cf-saude-campo input:focus-visible,.cf-saude-campo textarea:focus-visible,.cf-saude-consentimento input:focus-visible{outline:3px solid #f5a623; outline-offset:2px;}
+.cf-saude-consentimento {display:flex;align-items:flex-start;gap:.9rem;border:1px solid #8799ad;border-radius:12px;background:#f7fafc;padding:1.1rem;line-height:1.55;font-size:1rem;}
+.cf-saude-consentimento input {width:23px;height:23px;flex:0 0 23px;accent-color:#8c1734;margin-top:.1rem;}
+.cf-saude-acoes {display:flex;flex-wrap:wrap;gap:.8rem;}
+.cf-saude-acoes button {min-height:50px;}
+@media (max-width:700px) {.cf-saude-acoes {flex-direction:column;} .cf-saude-acoes button {width:100%;}}
+/* Etapa 30: consentimento separado e aviso de apoio */
+.cf-cuidados-grupo{border:1px solid #a9bac8;border-radius:12px;padding:14px;margin:14px 0;min-width:0}
+.cf-cuidados-grupo legend{font-size:1.1rem;font-weight:800;color:#21374c;padding:0 8px}
+.cf-cuidados-grupo .cf-saude-consentimento{display:flex;gap:12px;align-items:flex-start;margin:10px 0;line-height:1.6}
+.cf-cuidados-grupo input[type=checkbox]{width:22px;height:22px;min-width:22px;accent-color:#872037;margin-top:4px}
+.cf-saude-form .cf-saude-acoes{display:flex;gap:12px;flex-wrap:wrap}
+.cf-saude-form button{min-height:48px}
+
+.cf-saude-historico{border:1px solid #b7c7d4;padding:16px;border-radius:12px;margin:20px 0;background:#f7f9fc}
+.cf-saude-historico summary{font-size:1.1rem;font-weight:800;cursor:pointer;padding:5px}
+.cf-saude-historico button{border:2px solid #8e1736;border-radius:10px;background:#fff;color:#8e1736;padding:10px 14px;min-height:48px;font-size:1rem;font-weight:700}
+.cf-saude-historico li{padding:7px 0;line-height:1.5}

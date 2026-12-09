@@ -1,0 +1,16 @@
+// Schema mínimo que permite gerar o cliente sem alterar as tabelas.
+// Opcional: npm run prisma:pull para introspectar as 14 tabelas já existentes.
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model versoes_banco {
+  versao      String   @id @db.Text
+  aplicado_em DateTime @default(now()) @db.Timestamptz(6)
+}

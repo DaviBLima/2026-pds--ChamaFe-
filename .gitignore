@@ -1,0 +1,56 @@
+
+# Segurança
+**/.env
+**/.env.*
+!**/.env.example
+**/ACESSOS_TCC.txt
+**/node_modules/
+**/dist/
+**/.chamafe_backups/
+backups-db/
+*.dump
+*.sqlite
+*.sqlite3
+
+# Segurança
+**/.env
+**/.env.*
+!**/.env.example
+**/ACESSOS_TCC.txt
+**/node_modules/
+**/dist/
+**/.chamafe_backups/
+backups-db/
+*.dump
+*.sqlite
+*.sqlite3
+
+# Credenciais
+**/.env
+**/.env.*
+!**/.env.example
+**/ACESSOS_TCC.txt
+**/*.pem
+**/*.key
+**/*.p12
+
+# Banco e backups
+**/backups-db/
+**/.chamafe_backups/
+**/*.dump
+
+# Arquivos gerados
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/*.log
+**/*.zip
+**/*.tar.gz
+
+# Backups antigos do codigo
+**/backup-*/
+**/backups-*/
+**/*.bak
+**/*.backup
+**/*.backup-*

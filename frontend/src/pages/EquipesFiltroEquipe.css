@@ -1,0 +1,26 @@
+/* Etapa 2: distribuição e filtro por equipe — classes isoladas */
+.equipes-filtro-equipe__controle {
+  flex: 1 1 250px;
+}
+.equipes-filtro-equipe__distribuicao {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+  font-size: .91rem;
+}
+.equipes-filtro-equipe__chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.equipes-filtro-equipe__chip {
+  border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-weight: 500;
+  white-space: normal;
+}

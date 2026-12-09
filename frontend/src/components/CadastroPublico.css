@@ -1,0 +1,24 @@
+.cf-acesso-login.cf-cadastro-publico {
+  width: min(540px, calc(100vw - 28px));
+  max-height: none;
+  margin: 22px auto;
+  padding: clamp(22px, 4vw, 36px);
+  gap: 16px;
+  font-size: 1.05rem;
+}
+.cf-cadastro-publico h1 { font-size: clamp(1.65rem, 3.6vw, 2rem); line-height: 1.2; }
+.cf-cadastro-publico .cf-cadastro-descricao { font-size: 1rem; color: #343c48; line-height: 1.55; }
+.cf-cadastro-publico label { font-size: 1rem; font-weight: 680; gap: 7px; }
+.cf-cadastro-publico input:not([type=checkbox]) { min-height: 50px; font-size: 1.05rem; padding: 12px; border: 2px solid #768293; }
+.cf-cadastro-publico input:focus-visible, .cf-cadastro-publico button:focus-visible { outline: 3px solid #df751b; outline-offset: 2px; }
+.cf-cadastro-publico .cf-cadastro-ajuda { font-size: .9rem; color: #3b4655; font-weight: 500; }
+.cf-cadastro-publico .cf-cadastro-ver-senha { display: flex; flex-direction: row; align-items: center; gap: 12px; cursor: pointer; }
+.cf-cadastro-publico .cf-cadastro-ver-senha input { width: 22px; height: 22px; accent-color: #971c31; flex: none; }
+.cf-cadastro-publico button { min-height: 52px; font-size: 1.05rem; }
+.cf-cadastro-publico button.cf-cadastro-voltar, .cf-acesso-login button.cf-abrir-cadastro {
+  background: #fff; color: #802039; border: 2px solid #802039; box-shadow: none;
+}
+.cf-cadastro-publico button.cf-cadastro-voltar:hover, .cf-acesso-login button.cf-abrir-cadastro:hover { background: #f9edf0; }
+.cf-cadastro-publico .cf-cadastro-nota { color: #3b4655; font-size: .94rem; line-height: 1.55; }
+.cf-acesso-login .cf-abrir-cadastro { margin-top: 4px; min-height: 48px; }
+@media (max-width: 550px) { .cf-acesso-login.cf-cadastro-publico { margin: 0; border-radius: 0; min-height: 100vh; width: 100%; } }

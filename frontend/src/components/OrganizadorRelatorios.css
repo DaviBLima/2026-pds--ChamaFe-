@@ -1,0 +1,28 @@
+.chamafe-hub{color:inherit;max-width:100%;min-width:0}
+.chamafe-hub__cabecalho{margin:0 0 19px}
+.chamafe-hub__cabecalho h1{font-size:1.65rem;line-height:1.25;margin:0 0 6px}
+.chamafe-hub__cabecalho p,.chamafe-hub__secao-titulo p{color:var(--text-muted,#687386);margin:0;line-height:1.5}
+.chamafe-hub__abas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;padding:6px;border:1px solid var(--border-color,#dce0e7);border-radius:13px;background:var(--card-background,#f8f9fc)}
+.chamafe-hub__aba{appearance:none;cursor:pointer;padding:10px 14px;font:inherit;border:1px solid transparent;background:transparent;border-radius:9px;color:inherit;line-height:1.3;font-weight:550}
+.chamafe-hub__aba--ativa{background:var(--primary-color,#8c2435);color:white;border-color:transparent}
+.chamafe-hub__aba:focus-visible{outline:3px solid #2274c3;outline-offset:2px}
+.chamafe-hub__painel{border:1px solid var(--border-color,#dce0e7);border-radius:14px;padding:clamp(14px,2.5vw,24px);background:var(--card-background,#fff);min-width:0}
+.chamafe-hub__secao-titulo{margin:0 0 16px}
+.chamafe-hub__secao-titulo h2{font-size:1.25rem;margin:0 0 6px;line-height:1.35}
+.chamafe-hub__indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.chamafe-hub__indicadores>div{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border-color,#e2e5eb);border-radius:10px;padding:14px;background:var(--background-color,#fafbfc)}
+.chamafe-hub__indicadores strong{font-size:1.8rem;line-height:1.1}
+.chamafe-hub__indicadores span,.chamafe-hub__nota{color:var(--text-muted,#687386);font-size:.9rem;line-height:1.5}
+.chamafe-hub__controles{display:flex;flex-direction:column;gap:6px;max-width:400px;margin:0 0 15px}
+.chamafe-hub__controles label{font-weight:600;font-size:.91rem}
+.chamafe-hub__controles input,.chamafe-hub__controles select{font:inherit;border:1px solid var(--border-color,#c8ced7);border-radius:8px;padding:10px;min-height:42px;max-width:100%;background:var(--input-background,#fff);color:inherit}
+.chamafe-hub__resumo{font-weight:600;margin:12px 0}
+.chamafe-hub__tabela-area{overflow-x:auto;max-width:100%}
+.chamafe-hub__tabela-area table{border-collapse:collapse;width:100%;text-align:left;min-width:500px}
+.chamafe-hub__tabela-area th,.chamafe-hub__tabela-area td{border-bottom:1px solid var(--border-color,#e2e5eb);padding:11px 10px;font-size:.92rem}
+.chamafe-hub__tabela-area th{background:var(--background-color,#f4f6f9);font-weight:700}
+.chamafe-hub__aviso{border-left:4px solid #ad5d1c;background:rgba(173,93,28,.08);padding:10px 12px;border-radius:4px}
+.chamafe-hub__legado{margin-top:16px;min-width:0}
+.chamafe-hub__legado h1:first-child{font-size:1.2rem}
+.chamafe-hub h3{font-size:1.05rem;margin:18px 0 10px}
+@media(max-width:650px){.chamafe-hub__abas{flex-wrap:nowrap;overflow-x:auto}.chamafe-hub__aba{white-space:nowrap;flex:0 0 auto}.chamafe-hub__painel{padding:14px}}

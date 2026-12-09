@@ -1,0 +1,12 @@
+.cf-dashboard-banco{min-height:75vh;padding:32px;max-width:1150px;margin:auto;color:#262a31;background:#f6f7f9}
+.cf-dashboard-topo{display:flex;justify-content:space-between;align-items:start;gap:22px;margin-bottom:26px}
+.cf-dashboard-topo h1{font-size:2rem;margin:4px 0}.cf-dashboard-topo p{color:#57616d;margin:3px 0;line-height:1.5}
+.cf-dashboard-marcador{font-size:.78rem;font-weight:800;color:#961b30!important;text-transform:uppercase;letter-spacing:.12em}
+.cf-dashboard-topo button{background:#961b30;color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:650;cursor:pointer}
+.cf-dashboard-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.cf-dashboard-cartao{padding:22px;background:#fff;border:1px solid #e2e5eb;border-radius:12px;display:grid;gap:9px;box-shadow:0 4px 12px #1a203008}
+.cf-dashboard-cartao span{font-size:.89rem;color:#67707a}.cf-dashboard-cartao strong{font-size:2.1rem;color:#262a31}
+.cf-dashboard-cartao a{font-size:.87rem;color:#961b30;font-weight:700}.cf-dashboard-cartao small{font-size:.8rem;color:#7d8790}
+.cf-dashboard-nota{background:#fff7e9;border:1px solid #eddfbe;color:#604721;padding:16px;border-radius:9px;line-height:1.55;margin-top:24px}
+.cf-dashboard-erro{padding:14px;border:1px solid #d77d87;background:#fff0f1;color:#962338;border-radius:8px;margin-bottom:20px}
+@media(max-width:750px){.cf-dashboard-banco{padding:18px}.cf-dashboard-topo{flex-direction:column}}

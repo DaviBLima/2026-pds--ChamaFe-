@@ -1,0 +1,26 @@
+.chamafe-relatorio-equipes{padding:20px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:14px;margin:20px 0;color:inherit;background:color-mix(in srgb,currentColor 2%,transparent)}
+.chamafe-relatorio-equipes__cabecalho h2{margin:0 0 6px;font-size:1.4rem}
+.chamafe-relatorio-equipes__cabecalho p,.chamafe-relatorio-equipes__nota{margin:0 0 16px;opacity:.75;font-size:.91rem}
+.chamafe-relatorio-equipes__filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.chamafe-relatorio-equipes__campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chamafe-relatorio-equipes__campo label{font-weight:600;font-size:.91rem}
+.chamafe-relatorio-equipes__campo select{font:inherit;min-width:0;width:100%;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:8px;background:Canvas;color:CanvasText;padding:10px}
+.chamafe-relatorio-equipes__indicadores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.chamafe-relatorio-equipes__indicadores>div{border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.chamafe-relatorio-equipes__indicadores strong{font-size:1.65rem}
+.chamafe-relatorio-equipes__indicadores span{font-size:.8rem;opacity:.8}
+.chamafe-relatorio-equipes__acoes{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.chamafe-relatorio-equipes__acoes button{font:inherit;font-size:.91rem;font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:8px;background:transparent;color:inherit;padding:10px 12px}
+.chamafe-relatorio-equipes__acoes button:first-child{background:#244b6d;border-color:#244b6d;color:white}
+.chamafe-relatorio-equipes__acoes button:disabled{opacity:.45;cursor:not-allowed}
+.chamafe-relatorio-equipes__acoes button:focus-visible,.chamafe-relatorio-equipes select:focus-visible{outline:3px solid #507faf;outline-offset:2px}
+.chamafe-relatorio-equipes__alerta{border-left:3px solid #bf7a18;padding:10px;background:color-mix(in srgb,#bf7a18 9%,transparent);font-size:.91rem}
+.chamafe-relatorio-equipes__mensagem{font-size:.88rem}
+.chamafe-relatorio-equipes h3{font-size:1.05rem;margin:20px 0 12px}
+.chamafe-relatorio-equipes__distribuicao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chamafe-relatorio-equipes__distribuicao>div{display:flex;justify-content:space-between;gap:8px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);padding:10px;border-radius:8px;font-size:.89rem}
+.chamafe-relatorio-equipes__tabela-area{width:100%;overflow-x:auto}
+.chamafe-relatorio-equipes table{width:100%;border-collapse:collapse;font-size:.87rem}
+.chamafe-relatorio-equipes th,.chamafe-relatorio-equipes td{text-align:left;padding:10px;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.chamafe-relatorio-equipes th{font-weight:700}
+@media(max-width:650px){.chamafe-relatorio-equipes{padding:13px}.chamafe-relatorio-equipes__filtros{grid-template-columns:1fr}.chamafe-relatorio-equipes__indicadores{grid-template-columns:repeat(2,minmax(0,1fr))}.chamafe-relatorio-equipes__distribuicao{grid-template-columns:1fr}}
