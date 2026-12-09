@@ -16,8 +16,8 @@ export class AdminController {
 
   @Get('usuarios')
   usuarios() {
-    return this.db.$queryRaw<Array<{ id: number; email: string; papel: Papel; pessoaId: number | null; ativo: boolean }>>`
-      SELECT id, email, papel, pessoa_id AS "pessoaId", ativo FROM usuarios ORDER BY id
+    return this.db.$queryRaw<Array<{ id: number; email: string; papel: Papel; pessoaId: number | null; pessoaNome: string | null; ativo: boolean }>>`
+      SELECT u.id, u.email, u.papel, u.pessoa_id AS "pessoaId", p.nome AS "pessoaNome", u.ativo FROM usuarios u LEFT JOIN pessoas p ON p.id=u.pessoa_id ORDER BY u.id
     `;
   }
 
@@ -70,6 +70,69 @@ export class AdminController {
         throw new ConflictException('E-mail ou pessoa já possui conta');
       throw erro;
     }
+  }
+
+  // ChamaFe 3.7: alterar o perfil SEM criar outra conta ou perder o vinculo Pessoa.
+  // O guard de ADMIN_GERAL, o lock e a auditoria valem para promocoes e rebaixamentos.
+  @Post('usuarios/papel')
+  async alterarPapel(@Body() corpo: unknown, @Req() req: RequisicaoAutenticada) {
+    if (!corpo || typeof corpo !== 'object' || Array.isArray(corpo))
+      throw new BadRequestException('Dados invalidos');
+    const dados = corpo as Record<string, unknown>;
+    const chaves = Object.keys(dados);
+    if (chaves.length !== 2 || chaves.some(c => !['usuarioId', 'papel'].includes(c)))
+      throw new BadRequestException('Campos nao permitidos');
+    const usuarioId = inteiro(dados.usuarioId, 'usuarioId');
+    const papel = dados.papel;
+    if (papel !== 'ADMIN_GERAL' && papel !== 'COORDENADOR' && papel !== 'PESSOA')
+      throw new BadRequestException('Perfil invalido');
+    if (usuarioId === req.usuario.id)
+      throw new ForbiddenException('Voce nao pode alterar seu proprio perfil');
+
+    return this.db.$transaction(async tx => {
+      // Serializar mudancas e revalidar o administrador dentro da transacao.
+      await tx.$queryRaw<Array<{ executado: boolean }>>`
+        SELECT pg_advisory_xact_lock(7145, 36) IS NULL AS executado`;
+      const autor = await tx.$queryRaw<Array<{id: number}>>`
+        SELECT id FROM usuarios WHERE id=${req.usuario.id}
+        AND papel='ADMIN_GERAL' AND ativo=TRUE FOR SHARE`;
+      if (!autor.length) throw new ForbiddenException('Permissao de administrador revogada');
+      const rows = await tx.$queryRaw<Array<{
+        id: number; papel: Papel; pessoa_id: number | null; ativo: boolean;
+      }>>`SELECT id, papel, pessoa_id, ativo FROM usuarios WHERE id=${usuarioId} FOR UPDATE`;
+      const alvo = rows[0];
+      if (!alvo) throw new NotFoundException('Conta inexistente');
+      if (!alvo.ativo) throw new ConflictException('Reative a conta antes de alterar o perfil');
+      if (alvo.papel === papel) return { ok: true, usuarioId, papel, alterado: false };
+      if (papel === 'PESSOA' && alvo.pessoa_id === null)
+        throw new BadRequestException('Esta conta nao esta vinculada a uma Pessoa. Vincule o cadastro antes de rebaixar');
+      if (alvo.papel === 'ADMIN_GERAL') {
+        const contagem = await tx.$queryRaw<Array<{total: number}>>`
+          SELECT count(*)::integer AS total FROM usuarios
+          WHERE papel='ADMIN_GERAL' AND ativo=TRUE`;
+        if (contagem[0].total <= 1)
+          throw new ForbiddenException('Nao e permitido remover o ultimo administrador ativo');
+      }
+      // Sem papel de coordenador, os vinculos anteriores nao podem reaparecer.
+      if (papel !== 'COORDENADOR') {
+        await tx.$executeRaw`DELETE FROM coordenacoes_evento WHERE usuario_id=${usuarioId}`;
+        await tx.$executeRaw`DELETE FROM coordenacoes_areas WHERE usuario_id=${usuarioId}`;
+      }
+      await tx.$executeRaw`
+        UPDATE usuarios SET papel=${papel}, atualizado_em=now() WHERE id=${usuarioId}`;
+      // Nao reaproveitar sessao antiga com privilegios novos ou antigos.
+      await tx.$executeRaw`
+        UPDATE sessoes_usuarios SET revogada_em=now()
+        WHERE usuario_id=${usuarioId} AND revogada_em IS NULL`;
+      await tx.$executeRaw`
+        INSERT INTO auditoria_acessos
+          (ator_usuario_id, alvo_usuario_id, operacao, papel_anterior, papel_novo)
+        VALUES (${req.usuario.id}, ${usuarioId}, 'ALTERAR_PAPEL', ${alvo.papel}, ${papel})`;
+      return {
+        ok: true, usuarioId, papel, papelAnterior: alvo.papel,
+        alterado: true, sessoesRevogadas: true,
+      };
+    });
   }
 
   // Fase 9: consulta de confirmação de vínculos (somente ADMIN_GERAL).
@@ -140,9 +203,10 @@ export class AdminController {
     return this.db.$queryRaw<Array<{
       id: bigint; operacao: string; usuarioId: number; email: string;
       eventoId: number | null; realizadoEm: Date; realizadoPor: string;
+      papelAnterior: Papel | null; papelNovo: Papel | null;
     }>>`
       SELECT a.id, a.operacao, a.alvo_usuario_id AS "usuarioId", u.email,
-             a.evento_id AS "eventoId", a.realizado_em AS "realizadoEm",
+             a.evento_id AS "eventoId", a.papel_anterior AS "papelAnterior", a.papel_novo AS "papelNovo", a.realizado_em AS "realizadoEm",
              ator.email AS "realizadoPor"
       FROM auditoria_acessos a
       JOIN usuarios u ON u.id=a.alvo_usuario_id

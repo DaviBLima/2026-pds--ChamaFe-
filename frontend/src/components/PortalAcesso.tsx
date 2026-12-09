@@ -13,7 +13,7 @@ import CoordenacoesAreas from './CoordenacoesAreas';
 type Papel = 'ADMIN_GERAL' | 'COORDENADOR' | 'PESSOA';
 type Usuario = { id: number; email: string; papel: Papel; pessoaId: number | null; eventosCoordenados: number[] };
 type Evento = { id: number; nome: string; tipo_evento: string; data_inicio: string; status: string };
-type Conta = { id: number; email: string; papel: Papel; pessoaId: number | null; ativo: boolean };
+type Conta = { id: number; email: string; papel: Papel; pessoaId: number | null; pessoaNome: string | null; ativo: boolean };
 type PessoaResumo = { id: number; nome: string };
 type Escala = { id: number; evento_id: number; evento_nome: string; servo_nome: string; equipe: string };
 
@@ -68,14 +68,15 @@ function AreaCoordenador({ usuario }: { usuario: Usuario }) {
 
 function AreaPessoa({ secao }: { secao: SecaoMenu }) { return <PortalPessoa secao={secao} />; }
 
-function GerenciarAcessos() {
+function GerenciarAcessos({ usuarioAtualId }: { usuarioAtualId: number }) {
   // Fase 9: a tabela de contas é independente das consultas auxiliares.
   // Uma resposta de criação NÃO implica confirmação até o GET de leitura posterior.
   type Coordenacao = { usuarioId: number; eventoId: number; email: string; evento: string };
   const [contas, setContas] = useState<Conta[]>([]);
+  const [papeisPendentes, setPapeisPendentes] = useState<Record<number, Papel>>({});
   const [pessoas, setPessoas] = useState<PessoaResumo[]>([]);
   const [eventos, setEventos] = useState<Evento[]>([]);
-  type AuditoriaAcesso = { id: string; operacao: string; usuarioId: number; email: string; eventoId: number | null; realizadoEm: string; realizadoPor: string };
+  type AuditoriaAcesso = { id: string; operacao: string; usuarioId: number; email: string; eventoId: number | null; realizadoEm: string; realizadoPor: string; papelAnterior: Papel | null; papelNovo: Papel | null };
   const [coordenacoes, setCoordenacoes] = useState<Coordenacao[]>([]);
   const [auditoria, setAuditoria] = useState<AuditoriaAcesso[]>([]);
   const [email, setEmail] = useState('');
@@ -200,6 +201,36 @@ function GerenciarAcessos() {
     } finally { setOcupado(false); }
   }
 
+  async function alterarPerfil(conta: Conta) {
+    if (ocupado || carregando || !conta.ativo || conta.id === usuarioAtualId) return;
+    const destino = papeisPendentes[conta.id] ?? conta.papel;
+    if (destino === conta.papel) return;
+    if (destino === 'PESSOA' && conta.pessoaId === null) {
+      setErro('Essa conta nao esta vinculada a uma Pessoa cadastrada. Nao pode ser rebaixada para Pessoa.');
+      return;
+    }
+    if (!window.confirm(`Alterar ${conta.email} de ${conta.papel} para ${destino}? As sessoes serao encerradas e os vinculos de coordenacao removidos se necessario.`)) return;
+    setMensagem(''); setErro(''); setOcupado(true);
+    let aceito = false;
+    try {
+      await requisicao('/admin/usuarios/papel', { usuarioId: conta.id, papel: destino });
+      aceito = true;
+      const lista = await atualizar();
+      if (!lista.some(u => u.id === conta.id && u.papel === destino))
+        throw new Error('Alteracao aceita, mas nao confirmada na consulta ao banco.');
+      setPapeisPendentes(antigos => {
+        const proximos = { ...antigos };
+        delete proximos[conta.id];
+        return proximos;
+      });
+      setMensagem(`Perfil de ${conta.email} alterado para ${destino}. Sessoes anteriores encerradas.`);
+      await atualizarAuditoria();
+    } catch (e) {
+      setErro((aceito ? 'A alteracao pode ter sido gravada; atualize antes de tentar novamente. ' : '') +
+        (e instanceof Error ? e.message : 'Erro inesperado'));
+    } finally { setOcupado(false); }
+  }
+
   async function removerVinculo(v: Coordenacao) {
     if (ocupado) return;
     if (!window.confirm(`Remover a atribuicao de ${v.email} ao evento ${v.evento}?`)) return;
@@ -269,10 +300,30 @@ function GerenciarAcessos() {
       </form>
     </div>
     <h3>Contas confirmadas no banco ({contas.length})</h3>
-    <div className="cf-acesso-tabela"><table><thead><tr><th>ID</th><th>E-mail</th><th>Perfil</th><th>Ativa</th><th>Ação</th></tr></thead><tbody>
-      {contas.map((u) => <tr key={u.id}><td>{u.id}</td><td>{u.email}</td><td>{u.papel}</td><td>{u.ativo ? 'Sim' : 'Não'}</td>
-        <td>{u.papel === 'ADMIN_GERAL' ? 'Protegida' : <button type="button" disabled={ocupado || carregando}
-          onClick={() => void alternarConta(u)}>{u.ativo ? 'Desativar' : 'Reativar'}</button>}</td></tr>)}
+    <p className="cf-acesso-observacao">Altere o perfil de uma conta existente sem duplicar a Pessoa ou redefinir a senha. A conta precisa estar ativa. O proprio administrador nao pode mudar seu perfil.</p>
+    <div className="cf-acesso-tabela"><table><thead><tr><th>ID</th><th>Pessoa vinculada</th><th>E-mail</th><th>Perfil atual</th><th>Ativa</th><th>Alterar perfil</th><th>Conta</th></tr></thead><tbody>
+      {contas.map((u) => <tr key={u.id}>
+        <td>{u.id}</td>
+        <td>{u.pessoaNome ?? (u.pessoaId ? `Pessoa #${u.pessoaId}` : 'Sem vinculo')}</td>
+        <td>{u.email}</td>
+        <td>{u.papel}</td>
+        <td>{u.ativo ? 'Sim' : 'Nao'}</td>
+        <td>{u.id === usuarioAtualId ? 'Sua conta (protegida)' : <>
+          <select aria-label={`Novo perfil de ${u.email}`}
+            value={papeisPendentes[u.id] ?? u.papel}
+            onChange={e => setPapeisPendentes(antigos => ({ ...antigos, [u.id]: e.target.value as Papel }))}
+            disabled={!u.ativo || ocupado || carregando}>
+            <option value="PESSOA" disabled={u.pessoaId === null}>Pessoa</option>
+            <option value="COORDENADOR">Coordenador</option>
+            <option value="ADMIN_GERAL">Administrador geral</option>
+          </select>
+          <button type="button" disabled={!u.ativo || ocupado || carregando || (papeisPendentes[u.id] ?? u.papel) === u.papel}
+            onClick={() => void alterarPerfil(u)}>Salvar perfil</button>
+        </>}</td>
+        <td>{u.papel === 'ADMIN_GERAL' ? 'Protegida contra desativacao' :
+          <button type="button" disabled={ocupado || carregando} onClick={() => void alternarConta(u)}>
+            {u.ativo ? 'Desativar' : 'Reativar'}</button>}</td>
+      </tr>)}
     </tbody></table></div>
     {contas.length === 0 && !carregando && <p className="cf-acesso-observacao">Nenhuma conta retornada. Verifique a conexão com a API.</p>}
     <h3>Eventos atribuídos a coordenadores ({coordenacoes.length})</h3>
@@ -285,7 +336,7 @@ function GerenciarAcessos() {
     <button type="button" className="cf-acesso-botao-sec" disabled={ocupado} onClick={() => void atualizarAuditoria()}>Atualizar histórico</button>
     <div className="cf-acesso-tabela"><table><thead><tr><th>Quando</th><th>Operação</th><th>Conta</th><th>Administrador</th></tr></thead><tbody>
       {auditoria.map(a => <tr key={a.id}><td>{new Date(a.realizadoEm).toLocaleString('pt-BR')}</td>
-        <td>{a.operacao}</td><td>{a.email}</td><td>{a.realizadoPor}</td></tr>)}
+        <td>{a.operacao === 'ALTERAR_PAPEL' && a.papelAnterior && a.papelNovo ? `${a.papelAnterior} → ${a.papelNovo}` : a.operacao}</td><td>{a.email}</td><td>{a.realizadoPor}</td></tr>)}
     </tbody></table></div>
   </div>;
 }
@@ -392,7 +443,7 @@ export default function PortalAcesso({ children }: { children: ReactNode }) {
     conteudo = <TrocarSenha onConcluido={() => setSecao('sistema')} />;
   } else if (usuario.papel === 'ADMIN_GERAL') {
     switch (secao) {
-      case 'gerenciar': conteudo = <GerenciarAcessos />; break;
+      case 'gerenciar': conteudo = <GerenciarAcessos usuarioAtualId={usuario.id} />; break;
       case 'cadastros': conteudo = <CadastrosBanco />; break;
       case 'operacao': conteudo = <OperacaoEquipes />; break;
       case 'gestao': conteudo = <GestaoComplementar papel={usuario.papel} />; break;
