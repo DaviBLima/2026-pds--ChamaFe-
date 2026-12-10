@@ -31,28 +31,6 @@
 .cf-operacao-metricas span{font-size:.85rem;color:#46505c}
 .cf-operacao-alerta{padding:10px 14px;border-left:4px solid #ad7c1c;background:#fff5df;color:#523c0e}
 @media(max-width:700px){.cf-operacao-metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* CHAMAFE_MENTORIA_UI_23B */
-
-.cf-operacao .cf-operacao-painel-mentoria { border: 1px solid #d4d9e2; border-left: 5px solid #913346; border-radius: 12px; background: #fff; margin: 20px 0 24px; padding: 20px; }
-.cf-operacao .cf-operacao-painel-mentoria h3 { margin: 0 0 12px; }
-.cf-operacao .cf-operacao-painel-mentoria h4 { margin: 22px 0 10px; }
-.cf-operacao .cf-operacao-painel-mentoria p { max-width: 85ch; line-height: 1.6; }
-.cf-operacao .cf-operacao-mentoria-bloqueio { border-left: 4px solid #9c5f12; padding: 12px 14px; background: #fff8e7; color: #593d12; }
-.cf-operacao .cf-operacao-painel-mentoria small { display: block; margin-top: 8px; color: #4d5967; }
-
-/* CHAMAFE_MENTORIA_UI_23B: acesso direto e controles de remoção compreensíveis. */
-.cf-operacao .cf-operacao-atalhos { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 20px; }
-.cf-operacao .cf-operacao-atalhos a { display:inline-flex; align-items:center; min-height:44px; padding:10px 14px; border:1px solid #9b4151; border-radius:10px; background:#fff; color:#761724; font-weight:700; text-decoration:none; }
-.cf-operacao .cf-operacao-atalhos a:hover { background:#fff1f3; }
-.cf-operacao .cf-operacao-atalhos a:focus-visible { outline:3px solid #c46a10; outline-offset:3px; }
-.cf-operacao .cf-operacao-explicacao { color:#323842; max-width:90ch; line-height:1.6; }
-.cf-operacao .cf-operacao-bloqueio { border-left:4px solid #9c5f12; padding:12px 14px; background:#fff8e7; color:#593d12; line-height:1.5; }
-.cf-operacao .cf-operacao-acoes-mentoria { display:flex; flex-wrap:wrap; gap:8px; }
-.cf-operacao .cf-operacao-acoes-mentoria button { min-height:44px; white-space:normal; }
-.cf-operacao .cf-operacao-ajuda { display:block; margin-top:8px; color:#4d5967; line-height:1.45; }
-.cf-operacao #cf-operacao-escalas, .cf-operacao #cf-operacao-mentorias, .cf-operacao #cf-operacao-presencas { scroll-margin-top:20px; }
-
-
 /* CHAMAFE_FLUXO_CLARO_25 — interface linear e acessível, sem estilos globais. */
 .cf-fluxo25 { max-width: 1050px; margin: 0 auto; padding: 22px 20px 48px; color: #202d3a; font-size: 1.05rem; line-height: 1.55; }
 .cf-fluxo25 .cf25-cabecalho h2 { font-size: clamp(1.55rem,2.7vw,2.1rem); color: #172a3d; line-height: 1.25; margin: 0 0 10px; }

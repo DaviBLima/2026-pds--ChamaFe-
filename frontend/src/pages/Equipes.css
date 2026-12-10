@@ -763,5 +763,5 @@
     width: 100%;
   }
 }
-/* CHAMAFE_LEGADO_MENTORIA_23B: explicação da origem da coluna Reciclagem. */
+/* Estilo do aviso de origem da coluna Reciclagem. */
 .equipes-aviso-origem { padding:15px 18px; border-left:4px solid #8b2439; background:#fff8eb; color:#493524; border-radius:7px; line-height:1.6; margin:18px 0; font-size:1rem; }

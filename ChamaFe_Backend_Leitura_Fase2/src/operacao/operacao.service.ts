@@ -8,7 +8,6 @@ import type { UsuarioSessao } from '../auth/auth.guard';
 type Evento = { id: number; nome: string; data_inicio: Date; data_fim: Date; status: string; tipo_evento: string;
   futuro?: boolean; finalizado?: boolean };
 type Escala = { id: number; evento_id: number; servo_id: number; servo_nome: string; equipe: string; apto: boolean; total_experiencias: number };
-type Autorizacao = { id: number; evento_id: number; servo_id: number; nome_servo: string; mentor_servo_id: number; nome_mentor: string; justificativa: string };
 type Presenca = { id: number; evento_id: number; servo_id: number; nome_servo: string; situacao: string; observacao: string };
 
 type Experiencia = { id: number; evento_id: number; servo_id: number; nome_servo: string; funcao: string; origem: string; confirmado_em: Date };
@@ -36,12 +35,10 @@ function erroBanco(e: unknown): never {
   const codigos = [v?.code, v?.meta?.code, v?.cause?.code];
   const mensagem = String(v?.meta?.message ?? '');
   if (codigos.some(c => ['23505','P2002'].includes(c ?? '')) || /duplicate key/i.test(mensagem))
-    throw new ConflictException('Registro duplicado. Verifique as escalas ou autorizações existentes.');
+    throw new ConflictException('Registro duplicado. Verifique as escalas existentes.');
   if (codigos.some(c => ['23503','P2003'].includes(c ?? '')) || /foreign key/i.test(mensagem))
     throw new ConflictException('Operação impedida por vínculos do histórico.');
   if (/Servo já escalado para outro evento/i.test(mensagem)) throw new ConflictException('Servo já escalado em evento de datas sobrepostas.');
-  if (/exige autorização e mentor|Mentor possui aprendiz|Remova a escala do aprendiz/i.test(mensagem))
-    throw new ConflictException('Confira a autorização do aprendiz e a escala do mentor.');
   if (/Escala só pode ser alterada/i.test(mensagem)) throw new ConflictException('Evento já iniciado, cancelado ou encerrado.');
   throw new InternalServerErrorException('Falha no banco. Consulte o log do backend sem divulgar dados pessoais.');
 }
@@ -147,60 +144,6 @@ export class OperacaoService {
         const apagadas = await tx.$queryRaw<Array<{id: number}>>`DELETE FROM escalas WHERE id=${escalaId} RETURNING id`;
         if (!apagadas.length) throw new NotFoundException('Escala já removida');
         await this.auditar(tx,user,'escalas',escalaId,'EXCLUIR',rows[0]);
-        return { ok: true };
-      });
-    } catch(e) { return erroBanco(e); }
-  }
-  async autorizacoes(eventoId: number, user: UsuarioSessao): Promise<Autorizacao[]> {
-    await this.acesso(eventoId,user);
-    return this.db.$queryRaw<Autorizacao[]>`
-      SELECT ai.id,ai.evento_id,ai.servo_id,p.nome AS nome_servo,ai.mentor_servo_id,pm.nome AS nome_mentor,ai.justificativa
-      FROM autorizacoes_iniciais ai
-      JOIN servos s ON s.id=ai.servo_id JOIN pessoas p ON p.id=s.pessoa_id
-      JOIN servos m ON m.id=ai.mentor_servo_id JOIN pessoas pm ON pm.id=m.pessoa_id
-      WHERE ai.evento_id=${eventoId} ORDER BY p.nome,ai.id LIMIT 500
-    `;
-  }
-  async autorizar(payload: unknown, user: UsuarioSessao) {
-    const o = corpo(payload,['eventoId','servoId','mentorServoId','justificativa']);
-    const eventoId=numero(o.eventoId,'eventoId');
-    const servoId=numero(o.servoId,'servoId');
-    const mentorServoId=numero(o.mentorServoId,'mentorServoId');
-    const justificativa=texto(o.justificativa,'justificativa',10,500);
-    if (servoId===mentorServoId) throw new BadRequestException('Aprendiz e mentor devem ser pessoas diferentes');
-    try {
-      return await this.db.$transaction(async tx => {
-        this.podeEscalar(await this.travaEvento(tx,eventoId,user));
-        const verificacao = await tx.$queryRaw<Array<{aprendiz_apto: boolean; mentor_apto: boolean; mentor_escalado: boolean}>>`
-          SELECT a.apto AS aprendiz_apto,m.apto AS mentor_apto,
-          EXISTS(SELECT 1 FROM escalas es WHERE es.evento_id=${eventoId} AND es.servo_id=${mentorServoId}) AS mentor_escalado
-          FROM vw_aptidao_servos a CROSS JOIN vw_aptidao_servos m
-          WHERE a.servo_id=${servoId} AND m.servo_id=${mentorServoId}
-        `;
-        const x = verificacao[0];
-        if (!x) throw new NotFoundException('Aprendiz ou mentor não cadastrado');
-        if (x.aprendiz_apto) throw new ConflictException('Servo já está apto; não precisa de autorização inicial');
-        if (!x.mentor_apto || !x.mentor_escalado)
-          throw new ConflictException('Mentor precisa estar apto e escalado neste evento');
-        const rows = await tx.$queryRaw<Array<{id:number}>>`
-          INSERT INTO autorizacoes_iniciais(evento_id,servo_id,mentor_servo_id,justificativa,autorizado_por_usuario_id)
-          VALUES (${eventoId},${servoId},${mentorServoId},${justificativa},${user.id}) RETURNING id
-        `;
-        await this.auditar(tx,user,'autorizacoes_iniciais',rows[0].id,'CRIAR',{eventoId,servoId,mentorServoId});
-        return { id: rows[0].id };
-      });
-    } catch(e) { return erroBanco(e); }
-  }
-  async removerAutorizacao(autorizacaoId: number, user: UsuarioSessao) {
-    try {
-      return await this.db.$transaction(async tx => {
-        const rows = await tx.$queryRaw<Array<{evento_id:number;servo_id:number}>>`
-          SELECT evento_id,servo_id FROM autorizacoes_iniciais WHERE id=${autorizacaoId}
-        `;
-        if (!rows.length) throw new NotFoundException('Autorização inexistente');
-        this.podeEscalar(await this.travaEvento(tx,rows[0].evento_id,user));
-        await tx.$executeRaw`DELETE FROM autorizacoes_iniciais WHERE id=${autorizacaoId}`;
-        await this.auditar(tx,user,'autorizacoes_iniciais',autorizacaoId,'EXCLUIR',rows[0]);
         return { ok: true };
       });
     } catch(e) { return erroBanco(e); }

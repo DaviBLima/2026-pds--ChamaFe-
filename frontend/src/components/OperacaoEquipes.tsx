@@ -4,7 +4,6 @@ import './OperacaoEquipes.css';
 type Evento = { id: number; nome: string; data_inicio: string; data_fim: string; status: string; tipo_evento: string; tipo_evento_id: number };
 type Servo = { id: number; nome: string; apto: boolean; total_experiencias: number };
 type Escala = { id: number; servo_id: number; servo_nome: string; equipe: string; apto: boolean };
-type Autorizacao = { id: number; servo_id: number; nome_servo: string; mentor_servo_id: number; nome_mentor: string; justificativa: string };
 type Presenca = { id: number; servo_id: number; nome_servo: string; situacao: string; observacao: string };
 type Experiencia = { id: number; servo_id: number; nome_servo: string; funcao: string; origem: string; confirmado_em: string };
 type LinhaConciliacao = {servo_id:number; servo_nome:string; escalas:number; apontamentos:number; trabalhou:number; experiencias:number; origens:string};
@@ -43,7 +42,6 @@ export default function OperacaoEquipes() {
   const [buscaServo, setBuscaServo] = useState('');
   const [eventoId, setEventoId] = useState(0);
   const [escalas, setEscalas] = useState<Escala[]>([]);
-  const [autorizacoes, setAutorizacoes] = useState<Autorizacao[]>([]);
   const [presencas, setPresencas] = useState<Presenca[]>([]);
   const [experiencias, setExperiencias] = useState<Experiencia[]>([]);
   const [ranking, setRanking] = useState<Ranking[]>([]);
@@ -51,9 +49,6 @@ export default function OperacaoEquipes() {
   const [erroConciliacao, setErroConciliacao] = useState('');
   const [servoEscala, setServoEscala] = useState('');
   const [equipe, setEquipe] = useState('');
-  const [aprendiz, setAprendiz] = useState('');
-  const [mentor, setMentor] = useState('');
-  const [justificativa, setJustificativa] = useState('');
   const [servoPresenca, setServoPresenca] = useState('');
   const [situacao, setSituacao] = useState('Trabalhou');
   const [observacao, setObservacao] = useState('');
@@ -61,8 +56,7 @@ export default function OperacaoEquipes() {
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
   const [ocupado, setOcupado] = useState(false);
-  const [tarefa, setTarefa] = useState<'ver' | 'adicionar' | 'mentor' | 'presenca'>('ver');
-  const [equipeMentoria, setEquipeMentoria] = useState('');
+  const [tarefa, setTarefa] = useState<'ver' | 'adicionar' | 'presenca'>('ver');
   const [carregandoEvento, setCarregandoEvento] = useState(false);
   const [eventoCarregadoId, setEventoCarregadoId] = useState(0);
   const carregamentoAtual = useRef(0);
@@ -84,14 +78,13 @@ export default function OperacaoEquipes() {
     // pode terminar por último e misturar escalas de eventos diferentes.
     const versao = ++carregamentoAtual.current;
     setEventoCarregadoId(0);
-    setEscalas([]); setAutorizacoes([]); setPresencas([]); setExperiencias([]); setRanking([]);
+    setEscalas([]); setPresencas([]); setExperiencias([]); setRanking([]);
     setConciliacao(null); setErroConciliacao('');
     setCarregandoEvento(id !== 0);
     if (!id) return;
     try {
-      const [es, au, pr, ex, ra, cc] = await Promise.all([
+      const [es, pr, ex, ra, cc] = await Promise.all([
         req<Escala[]>(`/operacao/escalas?eventoId=${id}`),
-        req<Autorizacao[]>(`/operacao/autorizacoes?eventoId=${id}`),
         req<Presenca[]>(`/operacao/presencas?eventoId=${id}`),
         req<Experiencia[]>(`/operacao/experiencias?eventoId=${id}`),
         tipo ? req<Ranking[]>(`/experiencias/ranking?tipoEventoId=${tipo}&limite=200`) : Promise.resolve([]),
@@ -100,7 +93,7 @@ export default function OperacaoEquipes() {
           .catch((e:unknown) => ({data: null, erro: e instanceof Error ? e.message : 'Falha na consulta'})),
       ]);
       if (carregamentoAtual.current !== versao) return;
-      setEscalas(es); setAutorizacoes(au); setPresencas(pr); setExperiencias(ex); setRanking(ra);
+      setEscalas(es); setPresencas(pr); setExperiencias(ex); setRanking(ra);
       setConciliacao(cc.data); setErroConciliacao(cc.erro);
       setEventoCarregadoId(id);
     } finally {
@@ -162,102 +155,6 @@ export default function OperacaoEquipes() {
     if(!window.confirm('Remover esta escala? A ação é auditada e não é permitida depois do início do evento.'))return;
     void executar(()=>req(`/operacao/escalas/${id}`,'DELETE'), 'Escala removida.');
   }
-  function removerAutorizacao(id:number) {
-    if(!window.confirm('Excluir esta autorização? A escala do aprendiz deve ser removida antes.'))return;
-    void executar(()=>req(`/operacao/autorizacoes/${id}`,'DELETE'), 'Autorização removida.');
-  }
-  async function salvarMentoriaComEscala(e: FormEvent) {
-    e.preventDefault();
-    if (operacaoAtual.current || ocupado || !dadosDoEvento || !podeEscalar) return;
-    const aprendizId = Number(aprendiz);
-    const mentorId = Number(mentor);
-    const pessoa = servos.find(s => s.id === aprendizId);
-    const mentorNaEquipe = escalas.some(s => s.servo_id === mentorId && s.apto);
-    if (!pessoa || pessoa.apto || !aprendizId || !mentorNaEquipe || !equipeMentoria.trim()) {
-      setErro('Escolha um aprendiz que precise de mentor, um mentor apto já escalado e a equipe.');
-      return;
-    }
-    if (escaladosPorServo.has(aprendizId)) {
-      setErro('Este servo já está na equipe do evento. Confira a lista antes de repetir.');
-      setTarefa('ver');
-      return;
-    }
-    const existente = autorizacoes.find(a => a.servo_id === aprendizId);
-    if (existente && existente.mentor_servo_id !== mentorId) {
-      setErro(`Já existe uma mentoria com ${existente.nome_mentor}. Para trocar, cancele a mentoria anterior na opção “Ver equipe”.`);
-      return;
-    }
-    if (!existente && justificativa.trim().length < 10) {
-      setErro('Explique o motivo da autorização com pelo menos 10 caracteres.');
-      return;
-    }
-    operacaoAtual.current = true;
-    setOcupado(true); setErro(''); setAviso('');
-    let autorizacaoCriada = false;
-    let escalaCriada = false;
-    try {
-      if (!existente) {
-        await req('/operacao/autorizacoes', 'POST', {
-          eventoId, servoId: aprendizId, mentorServoId: mentorId,
-          justificativa: justificativa.trim(),
-        });
-        autorizacaoCriada = true;
-      }
-      await req('/operacao/escalas', 'POST', {
-        eventoId, servoId: aprendizId, equipe: equipeMentoria.trim(),
-      });
-      escalaCriada = true;
-      await carregar(eventoId, evento?.tipo_evento_id);
-      setAviso(`${pessoa.nome} foi incluído na equipe com o mentor selecionado. A reciclagem não é alterada por esta autorização.`);
-      setAprendiz(''); setMentor(''); setJustificativa(''); setEquipeMentoria(''); setTarefa('ver');
-    } catch (ex) {
-      const motivo = ex instanceof Error ? ex.message : 'Erro desconhecido';
-      if (escalaCriada) setErro(`A inclusão foi aceita, mas não foi possível atualizar a lista: ${motivo}. Atualize antes de tentar novamente.`);
-      else if (autorizacaoCriada) setErro(`A mentoria de ${pessoa.nome} foi salva, mas a inclusão na equipe falhou: ${motivo}. A autorização permanece. Depois de atualizar a lista, use “Adicionar servo” para completar a escala sem criar outra mentoria.`);
-      else setErro(`Não foi possível incluir ${pessoa.nome}: ${motivo}`);
-      try { await carregar(eventoId, evento?.tipo_evento_id); }
-      catch { /* A mensagem anterior já informa a situação. Não repetir uma gravação. */ }
-    } finally {
-      operacaoAtual.current = false;
-      setOcupado(false);
-    }
-  }
-
-  async function cancelarMentoriaCompleta(a: Autorizacao) {
-    if (operacaoAtual.current || ocupado || !dadosDoEvento || !podeEscalar) return;
-    const escalasAprendiz = escalas.filter(s => s.servo_id === a.servo_id);
-    const pergunta = `Cancelar a mentoria de ${a.nome_servo} com ${a.nome_mentor}? `
-      + `O aprendiz também será retirado de ${escalasAprendiz.length} escala(s) deste evento. `
-      + 'Essa operação não apaga experiências já registradas. Deseja continuar?';
-    if (!window.confirm(pergunta)) return;
-    operacaoAtual.current = true;
-    setOcupado(true); setErro(''); setAviso('');
-    let retiradas = 0;
-    let mentoriaExcluida = false;
-    try {
-      for (const s of escalasAprendiz) {
-        await req(`/operacao/escalas/${s.id}`, 'DELETE');
-        retiradas += 1;
-      }
-      await req(`/operacao/autorizacoes/${a.id}`, 'DELETE');
-      mentoriaExcluida = true;
-      await carregar(eventoId, evento?.tipo_evento_id);
-      setAviso(`Mentoria de ${a.nome_servo} cancelada. O aprendiz foi retirado da equipe.`);
-    } catch (ex) {
-      const motivo = ex instanceof Error ? ex.message : 'Erro desconhecido';
-      setErro(mentoriaExcluida
-        ? `A mentoria foi excluída, mas a lista não atualizou: ${motivo}. Atualize a página antes de repetir.`
-        : retiradas > 0
-          ? `O aprendiz foi retirado de ${retiradas} escala(s), mas a mentoria ainda pode estar cadastrada: ${motivo}. Confira a lista antes de continuar.`
-          : `Não foi possível cancelar a mentoria: ${motivo}`);
-      try { await carregar(eventoId, evento?.tipo_evento_id); }
-      catch { /* Sem repetição de operações de escrita. */ }
-    } finally {
-      operacaoAtual.current = false;
-      setOcupado(false);
-    }
-  }
-
   return <main className="cf-operacao cf-acesso-conteudo cf-fluxo25">
     {/* CHAMAFE_FLUXO_CLARO_25: operações reais da API agrupadas por evento, sem alterar permissões. */}
     <header className="cf25-cabecalho">
@@ -273,7 +170,7 @@ export default function OperacaoEquipes() {
       <label className="cf25-campo cf25-evento">Evento
         <select value={eventoId} disabled={ocupado} onChange={e => {
           setEventoId(Number(e.target.value)); setTarefa('ver'); setServoEscala('');
-          setAprendiz(''); setMentor(''); setServoPresenca(''); setCorrecao(null);
+          setServoPresenca(''); setCorrecao(null);
           setErro(''); setAviso('');
         }}>
           {eventos.length === 0 && <option value={0}>Nenhum evento disponível</option>}
@@ -292,7 +189,6 @@ export default function OperacaoEquipes() {
       {evento && !dadosDoEvento && <p role="status">Carregando as equipes do evento...</p>}
       {evento && dadosDoEvento && <div className="cf25-marcadores" aria-label="Resumo do evento">
         <span><strong>{escalas.length}</strong> na equipe</span>
-        <span hidden><strong>{autorizacoes.length}</strong> com mentoria cadastrada</span>
         {podeConfirmar && <span><strong>{pendentes.length}</strong> participações sem registro</span>}
       </div>}
     </section>
@@ -302,7 +198,6 @@ export default function OperacaoEquipes() {
       <div className="cf25-acoes" role="group" aria-label="Escolha a tarefa">
         <button type="button" className={tarefa === 'ver' ? 'cf25-selecionada' : ''} aria-pressed={tarefa === 'ver'} onClick={() => setTarefa('ver')}>Ver equipe</button>
         <button type="button" className={tarefa === 'adicionar' ? 'cf25-selecionada' : ''} aria-pressed={tarefa === 'adicionar'} onClick={() => setTarefa('adicionar')}>Adicionar servo</button>
-        <button type="button" className={tarefa === 'mentor' ? 'cf25-selecionada' : ''} aria-pressed={tarefa === 'mentor'} onClick={() => setTarefa('mentor')} hidden tabIndex={-1} aria-hidden="true">Adicionar com mentor</button>
         <button type="button" className={tarefa === 'presenca' ? 'cf25-selecionada' : ''} aria-pressed={tarefa === 'presenca'} onClick={() => setTarefa('presenca')}>Registrar participação</button>
       </div>
 
@@ -314,14 +209,10 @@ export default function OperacaoEquipes() {
           ? <p className="cf25-vazio">Ainda não há servos neste evento. Clique em “Adicionar servo” para começar.</p>
           : <div className="cf25-cartoes">
             {escalas.map(s => {
-              const autorizacao = autorizacoes.find(a => a.servo_id === s.servo_id);
-              const mentorEscalado = !!autorizacao && escalas.some(m => m.servo_id === autorizacao.mentor_servo_id && m.apto);
               return <article className="cf25-cartao" key={s.id}>
                 <h5>{s.servo_nome}</h5>
                 <p><strong>Equipe:</strong> {s.equipe}</p>
-                <p className={s.apto || mentorEscalado ? 'cf25-ok' : 'cf25-alerta'}>
-                  {s.apto ? 'Apto conforme critérios atuais.' : 'Não apto: confirme a regularização com a coordenação.'}
-                </p>
+                <p className="cf25-ok">{s.apto ? 'Experiência recente confirmada.' : 'Pode integrar a equipe. Experiência será registrada após confirmação de trabalho.'}</p>
                 {podeConfirmar && <p><strong>Participação:</strong> {presencasPorServo.has(s.servo_id)
                   ? presencas.find(p => p.servo_id === s.servo_id)?.situacao ?? 'Registrada'
                   : 'Ainda não registrada'}</p>}
@@ -329,29 +220,10 @@ export default function OperacaoEquipes() {
               </article>;
             })}
           </div>}
-        <div hidden aria-hidden="true"><h4>Acompanhamento com mentor ({autorizacoes.length})</h4>
-        <p>Para cancelar, basta clicar na mentoria abaixo. Se o aprendiz estiver escalado, o sistema também o retirará da equipe após sua confirmação.</p>
-        {autorizacoes.length === 0
-          ? <p className="cf25-vazio">Nenhuma mentoria cadastrada neste evento.</p>
-          : <div className="cf25-cartoes">
-            {autorizacoes.map(a => {
-              const escalasAprendiz = escalas.filter(s => s.servo_id === a.servo_id);
-              const mentorEscalado = escalas.some(s => s.servo_id === a.mentor_servo_id && s.apto);
-              return <article className="cf25-cartao" key={a.id}>
-                <h5>{a.nome_servo}</h5>
-                <p><strong>Mentor:</strong> {a.nome_mentor}</p>
-                <p className={mentorEscalado ? 'cf25-ok' : 'cf25-alerta'}>{mentorEscalado ? 'Mentor apto e na equipe.' : 'Verifique a escala do mentor.'}</p>
-                <p>{escalasAprendiz.length ? 'O aprendiz também está na equipe.' : 'A mentoria foi registrada, mas o aprendiz ainda não foi incluído na equipe.'}</p>
-                <button type="button" className="cf25-perigo" disabled={ocupado || !podeEscalar} onClick={() => {
-                  if (escalasAprendiz.length) void cancelarMentoriaCompleta(a);
-                  else removerAutorizacao(a.id);
-                }}>Cancelar mentoria{escalasAprendiz.length ? ' e retirar da equipe' : ''}</button>
-              </article>;
-            })}
-          </div>}</div>
+
       </div>}
 
-      {(tarefa === 'adicionar' || tarefa === 'mentor') && <form className="cf25-busca" onSubmit={pesquisar}>
+      {tarefa === 'adicionar' && <form className="cf25-busca" onSubmit={pesquisar}>
         <label className="cf25-campo">Procurar um servo pelo nome
           <input value={buscaServo} maxLength={100} onChange={e => setBuscaServo(e.target.value)} placeholder="Digite o nome" />
         </label>
@@ -360,52 +232,18 @@ export default function OperacaoEquipes() {
 
       {tarefa === 'adicionar' && <section className="cf25-conteudo" aria-labelledby="cf25-add">
         <h4 id="cf25-add">Adicionar um servo à equipe</h4>
-        <p>Escolha a pessoa e informe a equipe. A aptidão deve ser conferida antes de escalar.</p>
+        <p>Escolha a pessoa e informe a equipe. A experiência anterior não é requisito para iniciar.</p>
         <form className="cf25-formulario" onSubmit={salvarEscala}>
           <label className="cf25-campo">Servo
             <select required value={servoEscala} onChange={e => setServoEscala(e.target.value)}>
               <option value="">Selecione uma pessoa</option>
-              {candidatosEscala.map(s => <option key={s.id} value={s.id}>{s.nome} — {s.apto ? 'apto' : autorizacoes.some(a => a.servo_id === s.id) ? 'mentoria cadastrada' : 'precisa de mentor'}</option>)}
+              {candidatosEscala.map(s => <option key={s.id} value={s.id}>{s.nome} — {s.apto ? 'experiência confirmada' : 'novo ou em retorno'}</option>)}
             </select>
           </label>
-          {servoEscala && servos.find(s => s.id === Number(servoEscala))?.apto === false && (
-            autorizacoes.some(a => a.servo_id === Number(servoEscala))
-              ? <p className="cf25-ok">Esta pessoa já possui mentoria cadastrada. Confira se o mentor está na equipe antes de continuar.</p>
-              : <p className="cf25-alerta">Esta pessoa precisa de acompanhamento. <button type="button" className="cf25-link" onClick={() => { setAprendiz(servoEscala); setTarefa('mentor'); }} hidden tabIndex={-1} aria-hidden="true">Escolher mentor agora</button></p>
-          )}
           <label className="cf25-campo">Nome da equipe
             <input required maxLength={100} value={equipe} onChange={e => setEquipe(e.target.value)} placeholder="Ex.: Acolhida" />
           </label>
-          <button type="submit" disabled={ocupado || !podeEscalar || !servoEscala || (servos.find(s=>s.id===Number(servoEscala))?.apto === false && !autorizacoes.some(a => a.servo_id === Number(servoEscala) && escalas.some(m => m.servo_id === a.mentor_servo_id && m.apto)))}>Adicionar à equipe</button>
-        </form>
-      </section>}
-
-      {false && tarefa === 'mentor' && <section className="cf25-conteudo" aria-labelledby="cf25-mentor">
-        <h4 id="cf25-mentor">Adicionar um servo acompanhado por mentor</h4>
-        <p>Escolha o aprendiz, o mentor que já está na equipe e o nome da equipe. Tudo em um só formulário.</p>
-        {escalas.filter(s => s.apto).length === 0 && <p className="cf25-alerta">Ainda não há um mentor apto na equipe. <button type="button" className="cf25-link" onClick={() => setTarefa('adicionar')}>Adicionar primeiro um mentor</button></p>}
-        <form className="cf25-formulario" onSubmit={salvarMentoriaComEscala}>
-          <label className="cf25-campo">Quem precisa de acompanhamento?
-            <select required value={aprendiz} onChange={e => {setAprendiz(e.target.value); setMentor('');}}>
-              <option value="">Selecione o aprendiz</option>
-              {candidatosEscala.filter(s => !s.apto).map(s => <option key={s.id} value={s.id}>{s.nome}</option>)}
-            </select>
-          </label>
-          <label className="cf25-campo">Quem vai acompanhar? (mentor já escalado)
-            <select required value={mentor} onChange={e => setMentor(e.target.value)}>
-              <option value="">Selecione o mentor</option>
-              {escalas.filter(s => s.apto).map(s => <option key={s.id} value={s.servo_id}>{s.servo_nome}</option>)}
-            </select>
-          </label>
-          {aprendiz && autorizacoes.some(a => a.servo_id === Number(aprendiz)) &&
-            <p className="cf25-alerta">Já existe uma mentoria para este servo. Escolha o mesmo mentor já autorizado ou cancele a mentoria atual na opção “Ver equipe”.</p>}
-          <label className="cf25-campo">Em qual equipe o aprendiz vai trabalhar?
-            <input required maxLength={100} value={equipeMentoria} onChange={e => setEquipeMentoria(e.target.value)} placeholder="Ex.: Cozinha" />
-          </label>
-          <label className="cf25-campo">Por que precisa de mentoria? (mínimo 10 caracteres)
-            <textarea required minLength={10} maxLength={500} value={justificativa} onChange={e => setJustificativa(e.target.value)} placeholder="Explique por que o acompanhamento foi autorizado" />
-          </label>
-          <button type="submit" disabled={ocupado || !podeEscalar || !aprendiz || !mentor || !equipeMentoria.trim()}>Autorizar e adicionar à equipe</button>
+          <button type="submit" disabled={ocupado || !podeEscalar || !servoEscala}>Adicionar à equipe</button>
         </form>
       </section>}
 

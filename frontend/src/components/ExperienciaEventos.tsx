@@ -200,7 +200,7 @@ export function RecomendacoesEquipes() {
     ?? disponiveis.find((e) => e.status !== "Encerrado")
     ?? disponiveis[0];
   const ranking = evento ? obterRecomendacoesPorEvento(evento.id) : [];
-  const recomendaveis = ranking.filter((p) => (p.apto || (p.estreanteAutorizado && p.mentorEscalado)) && !p.conflito && !p.jaEscalado);
+  const recomendaveis = ranking.filter((p) => !p.conflito && !p.jaEscalado);
 
   return (
     <section className="exp-painel exp-recomendacoes" aria-label="Recomendações por experiência">
@@ -248,7 +248,7 @@ export function RecomendacoesEquipes() {
                 <td>
                   {pessoa.jaEscalado ? "Já escalado neste evento"
                     : pessoa.conflito ? "Conflito de agenda"
-                    : !pessoa.apto ? (pessoa.estreanteAutorizado ? (pessoa.mentorEscalado ? "Primeira escala supervisionada disponível" : "Primeira escala autorizada — escale o mentor") : "Primeira escala supervisionada necessária")
+                    : !pessoa.apto ? "Disponível para primeira experiência"
                     : "Disponível para avaliação"}
                 </td>
               </tr>

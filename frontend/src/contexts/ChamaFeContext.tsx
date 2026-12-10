@@ -114,19 +114,8 @@ export type RecomendacaoExperiencia = {
   totalExperiencias: number;
   ultimaParticipacao: string | null;
   apto: boolean;
-  estreanteAutorizado: boolean;
-  mentorEscalado: boolean;
   conflito: boolean;
   jaEscalado: boolean;
-};
-
-export type AutorizacaoInicial = {
-  id: number;
-  servoId: number;
-  eventoId: number;
-  mentorServoId: number;
-  justificativa: string;
-  autorizadoEm: string;
 };
 
 export type Escala = {
@@ -256,15 +245,6 @@ export type ChamaFeContextType = {
   }) => ResultadoOperacao;
   excluirExperiencia: (id: number) => ResultadoOperacao;
   obterRecomendacoesPorEvento: (eventoId: number) => RecomendacaoExperiencia[];
-
-  autorizacoesIniciais: AutorizacaoInicial[];
-  autorizarPrimeiraEscala: (dados: {
-    servoId: number;
-    eventoId: number;
-    mentorServoId: number;
-    justificativa: string;
-  }) => ResultadoOperacao;
-  revogarPrimeiraEscala: (id: number) => ResultadoOperacao;
 
   escalas: Escala[];
   adicionarEscala: (
@@ -489,9 +469,6 @@ export function ChamaFeProvider({
   const [experiencias, setExperiencias] = useState<RegistroExperiencia[]>(
     () => carregarDados<RegistroExperiencia>("chamafe_experiencias")
   );
-  const [autorizacoesIniciais, setAutorizacoesIniciais] = useState<AutorizacaoInicial[]>(
-    () => carregarDados<AutorizacaoInicial>("chamafe_autorizacoes_iniciais")
-  );
   const [celulas, setCelulas] = useState<Celula[]>(
     () => carregarDados("chamafe_celulas")
   );
@@ -619,9 +596,6 @@ export function ChamaFeProvider({
     localStorage.setItem("chamafe_experiencias", JSON.stringify(experiencias));
   }, [experiencias]);
 
-  useEffect(() => {
-    localStorage.setItem("chamafe_autorizacoes_iniciais", JSON.stringify(autorizacoesIniciais));
-  }, [autorizacoesIniciais]);
 
 
 
@@ -1022,9 +996,6 @@ export function ChamaFeProvider({
   }
 
   function excluirEvento(id: number): ResultadoExclusao {
-    if (autorizacoesIniciais.some((a) => a.eventoId === id)) {
-      return falha("Este evento possui autorizações de primeira escala. Revogue-as antes de excluir o evento.");
-    }
 
     if (experiencias.some((x) => x.eventoId === id)) {
       return falha("O evento possui experiências confirmadas e não pode ser excluído.");
@@ -1271,9 +1242,6 @@ export function ChamaFeProvider({
   }
 
   function excluirServo(id: number): ResultadoExclusao {
-    if (autorizacoesIniciais.some((a) => a.servoId === id || a.mentorServoId === id)) {
-      return falha("Este servo possui vínculo de primeira escala ou mentoria. Revise as autorizações antes de excluí-lo.");
-    }
 
     if (experiencias.some((x) => x.servoId === id)) {
       return falha("Este servo possui histórico de experiência; não é possível excluí-lo.");
@@ -1377,10 +1345,8 @@ export function ChamaFeProvider({
         const evento = eventos.find((x) => x.id === e.eventoId);
         return Boolean(evento && evento.status !== "Cancelado" && evento.dataFim >= obterDataHoje());
       });
-      const atuaComoMentor = autorizacoesIniciais.some((a) => a.mentorServoId === registro.servoId &&
-        escalas.some((e) => e.servoId === a.servoId && e.eventoId === a.eventoId));
-      if (!restantes.length && (possuiEscala || atuaComoMentor)) {
-        return falha("Esta é a última experiência válida de um servo com escala ou mentoria ativa. Revise essas vinculações antes de removê-la.");
+      if (!restantes.length && possuiEscala) {
+        return falha("Esta é a última experiência válida de um servo escalado. Revise suas escalas antes de removê-la.");
       }
     }
 
@@ -1418,13 +1384,6 @@ export function ChamaFeProvider({
         totalExperiencias: idsUnicos.size,
         ultimaParticipacao: datas[0] ?? null,
         apto: servoPossuiReciclagemValida(servo.id),
-        estreanteAutorizado: autorizacoesIniciais.some((a) =>
-          a.servoId === servo.id && a.eventoId === alvo.id
-        ),
-        mentorEscalado: autorizacoesIniciais.some((a) =>
-          a.servoId === servo.id && a.eventoId === alvo.id &&
-          escalas.some((e) => e.servoId === a.mentorServoId && e.eventoId === alvo.id)
-        ),
         conflito,
         jaEscalado: escalas.some((x) => x.servoId === servo.id && x.eventoId === alvo.id),
       };
@@ -1435,58 +1394,6 @@ export function ChamaFeProvider({
     );
   }
 
-  // Exceção controlada para primeira escala (ou retorno após cinco anos sem serviço).
-  function autorizarPrimeiraEscala(dados: {
-    servoId: number;
-    eventoId: number;
-    mentorServoId: number;
-    justificativa: string;
-  }): ResultadoOperacao {
-    const evento = eventos.find((e) => e.id === dados.eventoId);
-    if (!evento || evento.tipoEvento === "Reciclagem" ||
-        evento.status === "Cancelado" || evento.status === "Encerrado" ||
-        evento.dataFim < obterDataHoje()) {
-      return falha("Selecione um evento real ainda não concluído.");
-    }
-    if (!servos.some((s) => s.id === dados.servoId) ||
-        !servos.some((s) => s.id === dados.mentorServoId)) {
-      return falha("Novo servo ou mentor não encontrado.");
-    }
-    if (dados.servoId === dados.mentorServoId) {
-      return falha("O mentor precisa ser outra pessoa.");
-    }
-    if (servoPossuiReciclagemValida(dados.servoId)) {
-      return falha("O servo já está apto. Não precisa de autorização excepcional.");
-    }
-    if (!servoPossuiReciclagemValida(dados.mentorServoId)) {
-      return falha("O mentor deve possuir experiência recente confirmada.");
-    }
-    if (dados.justificativa.trim().length < 10 || dados.justificativa.trim().length > 300) {
-      return falha("Registre a justificativa e as condições de supervisão (10 a 300 caracteres).");
-    }
-    if (autorizacoesIniciais.some((a) => a.servoId === dados.servoId && a.eventoId === dados.eventoId)) {
-      return falha("Já existe autorização para esse servo e evento.");
-    }
-    setAutorizacoesIniciais((lista) => [...lista, {
-      id: gerarId(lista),
-      servoId: dados.servoId,
-      eventoId: dados.eventoId,
-      mentorServoId: dados.mentorServoId,
-      justificativa: dados.justificativa.trim(),
-      autorizadoEm: obterDataHoje(),
-    }]);
-    return sucesso("Autorização registrada. Escale o mentor antes do novo servo.");
-  }
-
-  function revogarPrimeiraEscala(id: number): ResultadoOperacao {
-    const autorizacao = autorizacoesIniciais.find((a) => a.id === id);
-    if (!autorizacao) return falha("Autorização não encontrada.");
-    if (escalas.some((e) => e.eventoId === autorizacao.eventoId && e.servoId === autorizacao.servoId)) {
-      return falha("Remova primeiro a escala do servo antes de revogar a autorização.");
-    }
-    setAutorizacoesIniciais((lista) => lista.filter((a) => a.id !== id));
-    return sucesso("Autorização revogada.");
-  }
   function validarEscala(
     dados: Omit<Escala, "id">,
     idIgnorado?: number
@@ -1522,21 +1429,6 @@ export function ChamaFeProvider({
       );
     }
 
-        // Quem nunca serviu pode começar mediante autorização + mentor já escalado.
-    if (!servoPossuiReciclagemValida(dados.servoId)) {
-      const autorizacao = autorizacoesIniciais.find(
-        (a) => a.servoId === dados.servoId && a.eventoId === dados.eventoId
-      );
-      if (!autorizacao) {
-        return falha("Servo sem serviço confirmado nos últimos cinco anos. Autorize a primeira escala supervisionada na tela Aptidão e experiência.");
-      }
-      if (!servoPossuiReciclagemValida(autorizacao.mentorServoId)) {
-        return falha("O mentor indicado não está mais apto. Revise a autorização.");
-      }
-      if (!escalas.some((e) => e.eventoId === dados.eventoId && e.servoId === autorizacao.mentorServoId)) {
-        return falha("Escale o mentor no mesmo evento antes de escalar o iniciante.");
-      }
-    }
     if (escalas.some((e) => e.id !== idIgnorado && e.servoId === dados.servoId && e.eventoId === dados.eventoId)) {
       return falha("O servo já está escalado neste evento.");
     }
@@ -1606,14 +1498,6 @@ export function ChamaFeProvider({
     id: number,
     dados: Omit<Escala, "id">
   ): ResultadoOperacao {
-    const escalaOriginal = escalas.find((e) => e.id === id);
-    if (escalaOriginal && (escalaOriginal.servoId !== dados.servoId || escalaOriginal.eventoId !== dados.eventoId) &&
-        autorizacoesIniciais.some((a) => a.mentorServoId === escalaOriginal.servoId &&
-          a.eventoId === escalaOriginal.eventoId &&
-          escalas.some((e) => e.servoId === a.servoId && e.eventoId === a.eventoId))) {
-      return falha("Este servo é mentor de um iniciante escalado. Mantenha a mentoria ou reorganize as escalas antes de alterar o evento ou o servo.");
-    }
-
     if (
       !escalas.some(
         (escala) => escala.id === id
@@ -1644,15 +1528,6 @@ export function ChamaFeProvider({
   }
 
   function excluirEscala(id: number): void {
-    const original = escalas.find((e) => e.id === id);
-    if (original && autorizacoesIniciais.some((a) =>
-      a.mentorServoId === original.servoId && a.eventoId === original.eventoId &&
-      escalas.some((e) => e.servoId === a.servoId && e.eventoId === a.eventoId)
-    )) {
-      window.alert("Este servo é mentor de um iniciante escalado. Reorganize a supervisão antes de removê-lo.");
-      return;
-    }
-
     setEscalas((lista) =>
       lista.filter((escala) => escala.id !== id)
     );
@@ -2107,7 +1982,6 @@ export function ChamaFeProvider({
         obterUltimaReciclagemValida,
 
         experiencias, registrarExperiencia, excluirExperiencia, obterRecomendacoesPorEvento,
-      autorizacoesIniciais, autorizarPrimeiraEscala, revogarPrimeiraEscala,
         escalas,
         adicionarEscala,
         atualizarEscala,

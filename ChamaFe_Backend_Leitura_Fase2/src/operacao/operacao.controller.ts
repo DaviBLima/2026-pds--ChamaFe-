@@ -19,9 +19,6 @@ export class OperacaoController {
   @Get('escalas') escalas(@Query('eventoId') e: string, @Req() req: RequisicaoAutenticada) { return this.svc.escalas(id(e, 'eventoId'), req.usuario); }
   @Post('escalas') criarEscala(@Body() body: unknown, @Req() req: RequisicaoAutenticada) { return this.svc.criarEscala(body, req.usuario); }
   @Delete('escalas/:id') removerEscala(@Param('id') n: string, @Req() req: RequisicaoAutenticada) { return this.svc.removerEscala(id(n,'id'), req.usuario); }
-  @Get('autorizacoes') autorizacoes(@Query('eventoId') e: string, @Req() req: RequisicaoAutenticada) { return this.svc.autorizacoes(id(e,'eventoId'), req.usuario); }
-  @Post('autorizacoes') autorizar(@Body() body: unknown, @Req() req: RequisicaoAutenticada) { return this.svc.autorizar(body, req.usuario); }
-  @Delete('autorizacoes/:id') removerAutorizacao(@Param('id') n: string, @Req() req: RequisicaoAutenticada) { return this.svc.removerAutorizacao(id(n,'id'), req.usuario); }
   @Get('presencas') presencas(@Query('eventoId') e: string, @Req() req: RequisicaoAutenticada) { return this.svc.presencas(id(e,'eventoId'), req.usuario); }
   @Post('presencas') presenca(@Body() body: unknown, @Req() req: RequisicaoAutenticada) { return this.svc.registrarPresenca(body, req.usuario); }
   @Patch('presencas/:id') corrigirPresenca(@Param('id') n: string, @Body() body: unknown, @Req() req: RequisicaoAutenticada) { return this.svc.corrigirPresenca(id(n,'id'), body, req.usuario); }

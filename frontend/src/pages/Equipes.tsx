@@ -398,7 +398,7 @@ function Equipes() {
 
       {/* CHAMAFE_FLUXO_CLARO_25 — dados legados continuam separados e preservados. */}
       <p className="equipes-aviso-origem" role="note">
-        <strong>Lista antiga de equipes.</strong> Esta página não mostra as mentorias do PostgreSQL. Para organizar a equipe atual, adicionar um mentor ou cancelar uma mentoria, escolha <strong>Organizar equipes e mentorias</strong> no menu lateral. O histórico desta página não foi apagado.
+        <strong>Lista antiga de equipes.</strong> Esta página é uma consulta legada. Para organizar as equipes utilizando o PostgreSQL, escolha <strong>Organizar equipes</strong> no menu lateral. O histórico desta página não foi apagado.
       </p>
 
       <section className="equipes-resumo">

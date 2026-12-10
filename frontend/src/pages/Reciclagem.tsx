@@ -6,7 +6,6 @@ import {
 } from "../contexts/ChamaFeContext";
 import FechamentoEvento from "../components/FechamentoEvento";
 import { RegistroExperiencias } from "../components/ExperienciaEventos";
-import PrimeiraEscala from "../components/PrimeiraEscala";
 import "../components/ExperienciaEventos.css";
 import "./Reciclagem.css";
 
@@ -60,7 +59,7 @@ export default function Reciclagem() {
                 const evento = ultimo ? eventos.find((e) => e.id === ultimo.eventoId) : null;
                 return <tr key={s.id}>
                   <td>{s.nome}</td>
-                  <td>{ultimo ? "Apto" : "Primeira escala supervisionada ou retorno"}</td>
+                  <td>{ultimo ? "Apto" : "Sem experiência recente"}</td>
                   <td>{ultimo ? `${evento?.nome ?? "Evento"} (${ultimo.ano})` : "Nenhum serviço confirmado no período"}</td>
                 </tr>;
               })}
@@ -80,7 +79,6 @@ export default function Reciclagem() {
         )}
       </section>
 
-      <PrimeiraEscala />
       <FechamentoEvento />
       <RegistroExperiencias />
     </main>
